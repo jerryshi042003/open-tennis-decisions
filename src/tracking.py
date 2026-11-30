@@ -86,7 +86,7 @@ def build(root, output, limit=None, match=None):
                 if not balls or not all(balls.values()):audit['ambiguous_strikes']+=1;continue
                 if sorted(balls)!=list(range(1,max(balls)+1)):
                     audit['nonconsecutive_strikes']+=1;continue
-                ck=chart_for_point(lookup[chartmid],mapping,pb,strikes,joined) if chartmid else None
+                ck=chart_for_point(lookup.get(chartmid,{}),mapping,pb,strikes,joined) if chartmid else None
                 if ck:joined_m.add(mid)
                 for i in range(2,len(balls)+1):
                     b,prev=balls[i],balls[i-1];h=b['hit'];ph=prev['hit'];sign=1 if h[0]<0 else -1
