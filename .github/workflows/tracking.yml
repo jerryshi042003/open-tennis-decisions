@@ -1,0 +1,33 @@
+name: Rebuild tracking linkage and forecasts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tracking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.7.2
+      - run: python -m unittest discover -s tests
+      - run: python src/fetch.py cache --only mcp
+      - run: python src/fetch.py cache --only tracking
+      - run: python src/tracking.py cache --output cache/derived
+      - run: python src/track_answers.py cache/derived
+      - run: python src/forecast.py cache/derived
+      - run: cp cache/derived/tracking-audit.json docs/data/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracking-results
+          path: |
+            docs/data/forecast-*.json
+            docs/data/tracking-*.json
+            docs/data/questions/
+          retention-days: 7
