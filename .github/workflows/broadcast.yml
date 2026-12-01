@@ -1,0 +1,24 @@
+name: Test stroke recognition on public broadcasts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  broadcasts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.7.2 opencv-python-headless==4.12.0.88
+      - run: python src/broadcast_benchmark.py cache/broadcast --output build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broadcast-test
+          path: build/
+          retention-days: 7
