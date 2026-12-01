@@ -1,0 +1,31 @@
+name: Run a complete public tournament broadcast
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install yt-dlp
+      - name: Fetch original public Australian Open match
+        run: yt-dlp --no-playlist --no-progress --retries 1 -f 'bestvideo[height<=360][ext=mp4]' -o 'cache/video/%(id)s.mp4' 'https://www.youtube.com/watch?v=MG-RjlqyaJI'
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scikit-learn==1.7.2 opencv-python-headless==4.12.0.88 timm==0.9.16 tqdm pandas==2.2.3
+      - run: python src/fetch.py cache --only f3
+      - run: curl -fLsS 'https://drive.usercontent.google.com/download?id=1QM9FSHpZ0e6WWaNepUdIsORc56B4GPEK&export=download&confirm=t' -o cache/f3ed.pt
+      - run: echo '74539f80559615312aa3ad2631bfe96be4eff3f713dd05797340a9676c8711b8  cache/f3ed.pt' | sha256sum -c
+      - run: python src/full_broadcast.py cache MG-RjlqyaJI --work cache/blocks --output build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-broadcast
+          path: build/
+          retention-days: 7
