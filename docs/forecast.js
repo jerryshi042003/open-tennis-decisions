@@ -2,7 +2,7 @@ import {json,esc,pct} from './query.js';
 import {predict} from './forecast-core.js';
 import {evaluateMap,drawMap} from './spatial-core.js';
 const body=document.querySelector('#model-body');
-const [models,cases,map]=await Promise.all([json('./data/forecast-models.json'),json('./data/forecast-cases.json'),json('./data/spatial-map-model.json')]);
+const [models,cases,map,audit]=await Promise.all([json('./data/forecast-models.json'),json('./data/forecast-cases.json'),json('./data/spatial-map-model.json'),json('./data/forecast-audit.json')]);
 let ix=0,state=[...cases[0].features],reveal=false,fine=new URLSearchParams(location.search).get('view')==='zones';
 const labels=['Receiver’s left','Middle','Receiver’s right'];
 // Side-on plan view with equal metre scales. Near/hitter-left becomes screen-left.
@@ -10,6 +10,13 @@ const scale=12,origin=[220,119];
 const pt=(depth,side)=>[origin[0]+depth*scale,origin[1]-side*scale];
 const xy=p=>p.join(' ');
 function line(d1,s1,d2,s2){return 'M'+xy(pt(d1,s1))+'L'+xy(pt(d2,s2));}
+function observedReliability(probs){
+ const bucket=Math.floor(Math.max(...probs)*10);
+ const check=audit.landing.confidence_bins.find(row=>Math.floor(row.confidence*10)===bucket);
+ if(!check)return '';
+ const successes=Math.round(check.correct*check.n);
+ return '<p id="reliability">When the model gave its first choice '+(bucket*10)+'–'+((bucket+1)*10)+'% probability, that band was right on '+successes.toLocaleString('en-US')+' of '+check.n.toLocaleString('en-US')+' held-out shots ('+pct(successes,check.n)+').</p>';
+}
 function render(){
  const c=cases[ix],changed=state.some((v,i)=>v!==c.features[i]);
  const probs=predict(models.landing,state),win=predict(models.point_win,state)[1];
@@ -28,6 +35,7 @@ function render(){
  '<p class="court-caption">Tap the left half to move the hitter’s contact, or use the arrow keys. The open circle is the incoming bounce. The gray dot is the opponent’s previous contact.</p>'+
  '<div class="answer-controls"><button class="plain" id="coarse" aria-pressed="'+!fine+'">Three directions</button><button class="plain" id="fine" aria-pressed="'+fine+'">Nine landing zones</button></div>'+
  (fine?drawMap(map,leaf)+'<p>The dot is the typical landing among '+leaf.n.toLocaleString('en-US')+' similar training shots. The dashed circle has a 4.05 m radius. Across all test situations it covered 79.6% of actual bounces. The receiver’s right is at the top.</p>':'<div class="rows">'+labels.map((l,i)=>'<div class="result-row"><span>'+l+'</span><b>'+pct(probs[i],1)+'</b><span class="bar"><i style="width:'+100*probs[i]+'%"></i></span></div>').join('')+'</div>')+
+ (fine?'':observedReliability(probs))+
  '<p class="model-result">Chance the hitter wins the point <strong>'+pct(win,1)+'</strong>.</p>'+
  (changed?'<button class="plain" id="reset">Restore the measured contact</button>':reveal?'<p><strong>What happened</strong> · '+esc(c.actual)+'</p>':'<button class="primary" id="reveal">Reveal the shot</button>')+
  ' <button class="plain" id="another">Another point</button>';

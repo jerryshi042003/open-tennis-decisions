@@ -37,3 +37,5 @@ Depth is distance from the net. The service line is at 6.40 m, deep begins at 9.
 ## Attribution and reuse
 
 Credit Jeff Sackmann, Tennis Abstract and the Match Charting Project volunteer charters for chart-derived observations. Those data use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the [CourtVision archive](https://github.com/ryurko/hawkeye), [F³Set](https://github.com/F3Set/F3Set), [OpenSportsLab](https://huggingface.co/datasets/OpenSportsLab/soccernetpro-localization-tennis), the Grand Slam tournament sources and their respective publishers for their contributions. Pins, original-source links and rebuild commands are in the [project README](README.md).
+
+In `paired-passing-audit.json` each case contributes its measured value minus the median of its eligible comparison shots. Missing measurements are excluded within that field. The denominator counts deep-middle cases. Angle is degrees, and center distance, contact height and displacement are metres. The displacement spans the approach contact and the same hitter’s next contact.
