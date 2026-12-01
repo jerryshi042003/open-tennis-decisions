@@ -3,3 +3,4 @@ __pycache__/
 cache/
 *.tmp
 .DS_Store
+docs/data/chart-decisions.csv.gz

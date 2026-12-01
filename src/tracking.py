@@ -54,16 +54,16 @@ def landmarks(events):
 def eligible_bounce(bounce,sign):
     return bool(bounce and 0 < bounce[0]*sign <= BASELINE and abs(bounce[1])<=SIDELINE)
 
-def build(root, output, limit=None, match=None):
+def build(root, output, limit=None, match=None, only_matches=None):
     track=root/'tracking';mcp,matchmap=tracking_matches(root)
-    lookup=point_index(root/'mcp',{v[0] for k,v in matchmap.items() if not match or match==k})
+    lookup=point_index(root/'mcp',{v[0] for k,v in matchmap.items() if (not match or match==k) and (only_matches is None or k in only_matches)})
     hands={r['id']:r['player_handedness'] for r in read_csv(track/'misc/player_ids.csv')}
     audit=Counter(); joined=Counter();covered=set();joined_m=set()
     cm=defaultdict(Counter);code_by_charter=defaultdict(Counter);catalog={}
     mismatch=defaultdict(list)
     rows=[r for r in read_csv(track/'misc/catalogue_all_matches_available.csv') if 'singles' in r['match_type'].lower()]
     with gz_writer(output/'tracking-shots.csv.gz',FIELDS) as out:
-        for label in sorted((r for r in rows if not match or r['match_id']==match),key=lambda r:r['match_id'])[:limit]:
+        for label in sorted((r for r in rows if (not match or r['match_id']==match) and (only_matches is None or r['match_id'] in only_matches)),key=lambda r:r['match_id'])[:limit]:
             mid=label['match_id'];ids=[label['player1_id'],label['player2_id']];names=[label['player1'],label['player2']]
             chartmid,mapping=matchmap.get(mid,('',{}))
             if chartmid:names=[mcp[chartmid]['players'][mapping[i]-1] for i in ids]

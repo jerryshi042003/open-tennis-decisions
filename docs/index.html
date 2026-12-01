@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf8"><title>Open Tennis Decisions</title><meta name="description" content="Look up what tennis players did from a given ball. Explore match charting, measured landings and full-match footage.">
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head>
+<body><main>
+<header><a class="wordmark" href="./">Open Tennis Decisions</a><a href="./study.html">Study &amp; data</a></header>
+<form id="query-form" role="search"><label for="query">Ask about a shot</label><div class="search"><input id="query" autocomplete="off" placeholder="e.g. What did Federer do after a drop shot?" aria-describedby="query-status"><button aria-label="Ask question" type="submit">Ask <span aria-hidden="true">↗</span></button></div></form>
+<div id="query-status" role="status"></div>
+<section id="answer" aria-live="polite" aria-busy="true"><h1>Where did they hit a short ball when they came in?</h1><p>Loading the match evidence…</p></section>
+<section id="examples"><h2>Ask another question</h2><div id="related"></div><a href="./forecast.html">Try a position on court ↗</a></section>
+<footer><a href="./study.html">Methods, public data and the paper</a></footer>
+</main></body></html>

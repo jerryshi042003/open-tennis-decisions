@@ -1,0 +1,107 @@
+[
+  {
+    "keys": [
+      "drop_direction",
+      "drop_target",
+      "video_drop_direction"
+    ],
+    "player": "Roger Federer",
+    "opponent": "Novak Djokovic",
+    "tour": "m",
+    "surface": "hard",
+    "year": 2020,
+    "label": "Federer plays a backhand drop down the line. Djokovic comes forward to reach it. Australian Open semifinal, first set.",
+    "video": "i29zruv8mKc",
+    "second": 577,
+    "clock": "9:37"
+  },
+  {
+    "keys": [
+      "drop_reply",
+      "drop_reply_type",
+      "video_drop_reply",
+      "measured_drop_reply"
+    ],
+    "player": "Novak Djokovic",
+    "opponent": "Roger Federer",
+    "tour": "m",
+    "surface": "hard",
+    "year": 2020,
+    "label": "Djokovic reaches Federer’s drop and slices the forehand back down the line. Federer wins with the next backhand.",
+    "video": "i29zruv8mKc",
+    "second": 577,
+    "clock": "9:37"
+  },
+  {
+    "keys": [
+      "short_approach",
+      "short_ball",
+      "chart_approach",
+      "measured_approach",
+      "approach_pace",
+      "measured_pace",
+      "approach_angle",
+      "approach_arc",
+      "video_approach",
+      "short_return_approach",
+      "short_return",
+      "short_return_line"
+    ],
+    "player": "Roger Federer",
+    "opponent": "Novak Djokovic",
+    "tour": "m",
+    "surface": "hard",
+    "year": 2020,
+    "label": "Federer takes the short return toward Djokovic’s backhand side and follows it in. The approach averaged 79 km/h through the bounce.",
+    "video": "i29zruv8mKc",
+    "second": 2472,
+    "clock": "41:12"
+  },
+  {
+    "keys": [
+      "short_approach",
+      "short_ball",
+      "chart_approach",
+      "measured_approach",
+      "approach_pace",
+      "measured_pace",
+      "approach_angle",
+      "approach_arc",
+      "video_approach",
+      "short_return_approach",
+      "short_return",
+      "short_return_line"
+    ],
+    "player": "Naomi Osaka",
+    "opponent": "Jennifer Brady",
+    "tour": "w",
+    "surface": "hard",
+    "year": 2021,
+    "label": "Osaka attacks a service-box return toward Brady’s forehand side. The approach averaged 67 km/h through the bounce.",
+    "video": "AnWCIikbiO0",
+    "second": 675,
+    "clock": "11:15"
+  },
+  {
+    "keys": [
+      "short_approach",
+      "short_ball",
+      "chart_approach",
+      "measured_approach",
+      "approach_pace",
+      "measured_pace",
+      "approach_angle",
+      "approach_arc",
+      "video_approach"
+    ],
+    "player": "Novak Djokovic",
+    "opponent": "Daniil Medvedev",
+    "tour": "m",
+    "surface": "hard",
+    "year": 2021,
+    "label": "Djokovic follows a short ball toward Medvedev’s forehand side. The approach averaged 102 km/h through the bounce.",
+    "video": "MG-RjlqyaJI",
+    "second": 1925,
+    "clock": "32:05"
+  }
+]
