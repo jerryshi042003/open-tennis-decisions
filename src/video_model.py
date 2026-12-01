@@ -58,7 +58,7 @@ def infer(clip,cap,model,elements):
     active=non_maximum_suppression_np(coarse/support[:,None],5).argmax(axis=1)
     return [dict(frame=2*int(i),label=decode(fine[i]/support[i],elements)) for i in np.flatnonzero(active)]
 
-def main(cache,out,limit,device,ids,rare=False):
+def load_model(cache,device):
     import cv2
     import torch
     import timm
@@ -74,6 +74,11 @@ def main(cache,out,limit,device,ids,rare=False):
         model=F3Set(29,'rny002_tsm','gru',96,step=2,window=5,use_ctx=True,device=device)
     model._model._device=device  # upstream constructor leaves its context buffers on CUDA
     model.load(torch.load(cache/'f3ed.pt',map_location='cpu',weights_only=True))
+    return model
+
+def main(cache,out,limit,device,ids,rare=False):
+    import cv2
+    model=load_model(cache,device)
     folder=cache/'f3/data/f3set-tennis'
     videos={r['video_name']:r for r in csv.DictReader((folder/'videos.csv').open())}
     clips=json.loads((folder/'test.json').read_text())
