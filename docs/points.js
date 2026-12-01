@@ -37,7 +37,7 @@ function render(){
   const lateral=Math.abs(r.landing[0]),inside=11.885-r.landing[1];
   host.innerHTML='<p class="scope">'+esc(event)+' · point '+esc(r.point)+', shot '+esc(r.shot)+'</p><h2>'+esc(r.hitter)+' against '+esc(r.receiver)+'</h2>'+diagram(r)+
     '<p class="map-key"><span>○ Incoming bounce</span><span>■ Contact</span><span>● Landing</span></p>'+
-    '<p>'+esc(r.hitter)+' met the ball '+r.contact[1].toFixed(2)+' m from the net at '+r.height.toFixed(2)+' m high. The '+esc(d.stroke.toLowerCase())+' landed '+inside.toFixed(2)+' m inside the baseline and '+lateral.toFixed(2)+' m from center.</p>'+
+    '<p>'+esc(r.hitter)+' met the ball '+r.contact[1].toFixed(2)+' m from the net at '+r.height.toFixed(3)+' m high. The '+esc(d.stroke.toLowerCase())+' landed '+inside.toFixed(2)+' m inside the baseline and '+lateral.toFixed(2)+' m from center.</p>'+
     '<p>'+esc(film?.actual || (d.reply==='No further tracked contact'?'The record ends on this shot.':'The next tracked stroke was a '+d.reply.toLowerCase()+'.'))+' '+esc(r.hitter)+' '+(r.won?'won':'lost')+' the point.</p>'+
     (film?'<p><a target="_blank" rel="noopener" href="'+esc(film.url)+'">Watch the point ↗</a></p>':'')+
     '<div class="point-nav"><button class="plain" id="prev" '+(i===0?'disabled':'')+'>← Previous</button><span>'+(i+1)+' of '+points.length+'</span><button class="primary" id="next" '+(i===points.length-1?'disabled':'')+'>Next point →</button></div>'+

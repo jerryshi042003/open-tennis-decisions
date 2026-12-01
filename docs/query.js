@@ -54,6 +54,7 @@ function keyFor(q){
   if(/first serve/.test(q)&&!/approach|drop/.test(q))return 'first_serve';
   if(/second serve/.test(q)&&!/approach|drop/.test(q))return 'second_serve';
   if(/deep middle/.test(q)&&/came back|comes back|next|repl|afterward/.test(q))return 'deep_middle_next';
+  if(/(?:take away|cut off|narrow|restrict|reduce).*(?:angle|pass)|(?:angle|pass).*deep middle/.test(q))return 'passing-study';
   if(/body/.test(q)&&/approach/.test(q))return 'body_approach_pilot';
   if(/\b(slid(e|ing)|footwork|grip|stance)\b/.test(q))return 'unmeasured-slide';
   if(/\bbody\b/.test(q))return /serve/.test(q)&&!/(approach|short ball|drop)/.test(q)?'body_serve':'body_corridor';
@@ -86,6 +87,7 @@ function keyFor(q){
     return v?'video_approach':/deep|land|middle/.test(q)?'measured_approach':'chart_approach';
   }
   if(/deep.*(incoming|ball)|incoming.*deep/.test(q))return 'deep_incoming';
+  if(/how precise|nine zones|nine landing|two dimensional|exact landing|where exactly|landing map/.test(q))return 'map';
   if(/forecast|predict|position/.test(q))return 'forecast';
   return '';
 }
@@ -94,23 +96,35 @@ export function interpret(raw,names){
   const cueKeys=[];
   const add=(pattern,cue)=>{if(pattern.test(q))cueKeys.push(cue);};
   add(/\blow\b|knee high/,'low');add(/\bhigh (?:short |incoming )?(?:ball|contact)|shoulder high/,'high');
-  add(/waist|mid height/,'waist');add(/short (?:high |low )?(?:ball|bounce)|short and|short forehand|short backhand/,'short');
+  add(/waist|mid height/,'waist');add(/short (?:high |low )?(?:ball|bounce)|short and|short approaches?|short returns?|short forehand|short backhand/,'short');
   add(/approach|coming in|come in|came in|followed? (?:it |the ball )?in/,'approach');
-  add(/stay(?:ed)? back|didn t come in/,'back');add(/opponent.{0,30}(?:outside|pulled wide|was wide)/,'opponent_wide');
+  if(/stay(?:ed)? back|didn t come in/.test(q)){const a=cueKeys.indexOf('approach');if(a>=0)cueKeys.splice(a,1);cueKeys.push('back');}add(/opponent.{0,30}(?:outside|pulled wide|was wide)/,'opponent_wide');
   if(!cueKeys.includes('opponent_wide'))add(/outside (?:the )?(?:singles )?sideline|pulled wide|stretched wide/,'wide');
   add(/opponent.{0,28}(?:at net|at the net|near the net)/,'opponent_net');add(/inside (?:the )?baseline|stepped inside/,'inside');
   add(/behind (?:the )?baseline/,'behind');add(/looping|high arc|looped/,'loop');
   add(/(?:from|on|with|hit|short|wide|low|high) (?:a |the |his |her )?forehand(?! side)/,'fh');
   add(/(?:from|on|with|hit|short|wide|low|high) (?:a |the |his |her )?backhand(?! side)/,'bh');
   add(/after (?:a |the )?drop|retriev.*drop|chas.*drop/,'after_drop');
+  const contexts=[];
+  const ctx=(test,value)=>{if(test.test(q))contexts.push(value);};
+  if(/break ?point/.test(q))contexts.push(/fac(?:e|ed|ing)|sav(?:e|ed|ing)|defend/.test(q)?'facing_break':/holding|convert/.test(q)?'holding_break':'break');
+  ctx(/set ?point/,'set');ctx(/match ?point/,'match');ctx(/tie ?break/,'tiebreak');
+  ctx(/deuce (?:court|side)/,'deuce');ctx(/ad (?:court|side)/,'ad');
+  ctx(/first serve/,'first');ctx(/second serve/,'second');ctx(/third (?:shot|ball)|serve plus one/,'third');ctx(/fifth (?:shot|ball)|serve plus two/,'fifth');
+  ctx(/when (?:he|she|they) (?:was |were )?serving|as (?:the )?server/,'serving');
+  ctx(/as (?:the )?returner/,'returning');
+  const withScore=contexts.length>0&&(!/serv(?:e|ing).*body|how fast|pace|speed|rpm|serve style/.test(q))&&(!exact)&&(!/^where did (?:first|second) serves/.test(q))&&(/break ?point|set ?point|match ?point|tie ?break|deuce (?:court|side)|ad (?:court|side)|third (?:shot|ball)|fifth (?:shot|ball)|serve plus|short|drop|approach|rally/.test(q));
   const firstKey=exact||keyFor(q);
   const bookScope=/follow (?:a|the) point|decision tree|attackable|play out|from this position/.test(q);
   const measuredCompound=!exact&&cueKeys.length>=2&&!/rebound|skid|how fast|pace|speed|body|spin|rpm|slid|footwork|how often|angle|return|came back|deep middle.*next|compare|loop height/.test(q);
   const sameBall=/same (?:ball|position|situation)|would (?:federer|nadal|djokovic|osaka).* (?:do|hit)/.test(q);
-  const key=sameBall?'styles':bookScope||measuredCompound?'board':firstKey;
+  const key=sameBall?'styles':bookScope||measuredCompound||withScore?'board':firstKey;
   const state=/attackable/.test(q)?'short_attack':bookScope&&!cueKeys.length?'short_attack':'all';
-  const measure=/what (?:stroke|type)|stroke type|which stroke/.test(q)?'stroke':/down the line|crosscourt|direction/.test(q)?'direction':'landing';
-  if(!exact&&/break point|set point|match point|tiebreak|deuce court|ad court|on the run|after (?:two|three) shots/.test(q))return {error:'This wording needs a score, court-side or movement filter that the live lookup does not yet support.'};
+  const frequencyApproach=/how (?:often|frequently)|what (?:percent|share)|come in or|came in or|approach or/.test(q)&&/came in|com(?:e|ing) in|approach|go to (?:the )?net/.test(q)&&!/middle|forehand side|backhand side|body|crosscourt|down the line/.test(q);
+  if(frequencyApproach&&key==='board'){for(const k of ['approach','back']){const j=cueKeys.indexOf(k);if(j>=0)cueKeys.splice(j,1);}}
+  const measure=frequencyApproach?'commitment':/what (?:stroke|type)|stroke type|which stroke/.test(q)?'stroke':/down the line|crosscourt|direction/.test(q)?'direction':'landing';
+  if(!exact&&/on the run|after (?:two|three) shots/.test(q))return {error:'This wording needs a running-speed or earlier sequence filter that the live lookup does not yet support.'};
+  if(!exact&&contexts.some(v=>['break','facing_break','holding_break','set','match','tiebreak','deuce','ad'].includes(v))&&(!withScore||/body|pace|speed|rpm|spin|slide/.test(q)))return {error:'Score filters are available for linked rally shots, stroke choices and measured landings. Try “short approaches on break points”.'};
   if(!key)return {error:'I couldn’t match that situation. Try a short ball, an approach, a drop-shot reply, a high contact or a player outside the sideline.'};
   const people=namedPlayers(q,names);
   if(people.error)return people;
@@ -122,7 +136,8 @@ export function interpret(raw,names){
   const event=(/wimbledon/.test(q)?'Wimbledon':/roland garros|french open/.test(q)?'Roland Garros':/australian open|\bao\b/.test(q)?'Australian Open':/us open/.test(q)?'US Open':'');
   const ranking=/\bwho\b|which players|rank players|most often by player/.test(q)&&/used|go|went|hit|approach|rank|most often|body serve/.test(q);
   const choice=/deep middle/.test(q)?'Deep middle':/backhand side|to the backhand/.test(q)?'Backhand side':/forehand side|to the forehand/.test(q)?'Forehand side':/body/.test(q)?'Body':/crosscourt|cross court/.test(q)?'Crosscourt':'';
-  return {key:ranking&&firstKey?firstKey:key,other:second||'',state,cues:cueKeys.join(','),measure,view:ranking?'players':'',choice,event,player:onlyOpponent?'':first||'',opponent:onlyOpponent?first:(!compare&&second)||'',compare:compare?second:'',
+  if(ranking&&withScore)return {error:'The player ranking uses all scores. To filter by score, name a hitter or ask for the choices across all hitters.'};
+  return {key:ranking&&firstKey?firstKey:key,other:second||'',state,cues:cueKeys.join(','),context:contexts.join(','),measure,view:ranking?'players':'',choice,event,player:onlyOpponent?'':first||'',opponent:onlyOpponent?first:(!compare&&second)||'',compare:compare?second:'',
     tour:/\bwta\b|\bwomen\b/.test(q)?'w':/\batp\b|\bmen\b/.test(q)?'m':'',
     surface:['clay','hard','grass','carpet'].find(x=>q.includes(x))||'',year:(q.match(/\b(?:19|20)\d{2}\b/)||[])[0]||''};
 }

@@ -32,7 +32,7 @@ def tracking_matches(data_root):
     seen=Counter(mid for mid,_ in mapping.values())
     return charts,{k:v for k,v in mapping.items() if seen[v[0]]==1}
 
-def point_index(source, ids):
+def point_index(source, ids, *, with_game_score=False):
     points=defaultdict(dict);conflicts=set()
     for file in sorted(source.glob('charting-?-points-*.csv')):
         for r in read_csv(file):
@@ -56,6 +56,7 @@ def point_index(source, ids):
             code=(second if serve==2 else first).strip()
             key=(*game,game_counts[game],serve)
             items[key]=(pt,int(sv),int(winner),score,code)
+            if with_game_score:items[key]+=(tuple(map(int,(s1,s2,g1,g2))),)
         out[mid]=items
     return out
 

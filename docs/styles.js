@@ -3,7 +3,7 @@ import {encodeState,estimateStyles} from './style-core.js';
 const [model,cases,audit]=await Promise.all([json('./data/style-neighbors.json.gz'),json('./data/style-cases.json'),json('./data/style-audit.json')]);
 const host=document.getElementById('styles');let state=new URLSearchParams(location.search);
 function render(){
- const ix=Math.max(0,Math.min(cases.length-1,Number(state.get('case'))||0)),current=cases[ix],task=state.get('mode')==='landing'?1:0;
+ const ix=Math.max(0,Math.min(cases.length-1,Math.trunc(Number(state.get('case')))||0)),current=cases[ix],task=state.get('mode')==='landing'?1:0;
  const names=[state.get('a')||'Roger Federer',state.get('b')||'Rafael Nadal'],s=encodeState(model,current.record),forecasts=names.map(name=>estimateStyles(model,s,name)[task]);
  const labels=model.labels[task],rows=labels.map((name,i)=>[name,forecasts[0].probs[i],forecasts[1].probs[i]]).sort((a,b)=>(b[1]+b[2])-(a[1]+a[2]));
  const scores=audit[task?'landing':'action'].scores,field=audit[task?'landing':'action'];

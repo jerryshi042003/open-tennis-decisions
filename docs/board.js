@@ -1,10 +1,11 @@
 import {json,num,pct,esc} from './query.js';
-import {states,cues,filterBook,grouped} from './board-core.js';
+import {states,cues,contextLabels,filterBook,grouped} from './board-core.js';
 const host=document.getElementById('position');
 const params=new URLSearchParams(location.search);
-const [book,catalog,cases]=await Promise.all([json('./data/position-book.json.gz'),json('./data/matches.json'),json('./data/style-cases.json')]);
-const {get,rows,state,custom}=filterBook(book,catalog,params);
-const first=({stroke:'stroke',direction:'direction',landing:'landing'})[params.get('measure')]||state.first||'landing';
+const [book,catalog,cases,scoreBook]=await Promise.all([json('./data/position-book.json.gz'),json('./data/matches.json'),json('./data/style-cases.json'),params.has('context')?json('./data/score-context.json.gz'):{}]);
+const {get:field,rows,state,custom,contexts}=filterBook(book,catalog,params,scoreBook);
+const get=(row,key)=>key==='commitment'?(field(row,'approach')?'Approach marked':'No approach marked'):field(row,key);
+const first=({stroke:'stroke',direction:'direction',landing:'landing',commitment:'commitment'})[params.get('measure')]||state.first||'landing';
 const steps=[first,'next_family','third_family'];
 const headings=['What did the hitter do?','How did the opponent reply?','What did the original hitter play next?'];
 const picks=[params.get('move'),params.get('reply')].filter(v=>v!==null);
@@ -19,7 +20,7 @@ function render(){
  const depth=picks.length,key=steps[depth],opts=grouped(slice,key,get);const matches=new Set(slice.map(r=>get(r,'match'))).size;
  const players=new Set(slice.map(r=>get(r,'hitter'))).size;
  const eligible=slice.length===0?'No matching observations.':num(slice.length)+' observations · '+matches+(matches===1?' match':' matches')+' · '+players+(players===1?' hitter':' hitters');
- const scope=[...['player','opponent','tour','surface','year','event'].map(k=>params.get(k)&&((k==='opponent'?'against ':'')+({m:'Men',w:'Women'}[params.get(k)]||params.get(k)))),...custom.map(c=>cues[c].label)].filter(Boolean);
+ const scope=[...['player','opponent','tour','surface','year','event'].map(k=>params.get(k)&&((k==='opponent'?'against ':'')+({m:'Men',w:'Women'}[params.get(k)]||params.get(k)))),...custom.map(c=>cues[c].label),...contexts.map(c=>contextLabels[c])].filter(Boolean);
  const finished=depth>0&&picks.at(-1)==='No further tracked contact';
  const filmed=cases.find(c=>slice.some(r=>get(r,'match')===c.record.match&&get(r,'point')===Number(c.record.point)&&get(r,'shot')===Number(c.record.shot)));
  const sample=showExamples?slice.slice().sort((a,b)=>String(get(a,'match')).localeCompare(String(get(b,'match')))||get(a,'point')-get(b,'point')).filter((r,i,arr)=>!i||get(arr[i-1],'match')!==get(r,'match')).slice(0,5):[];

@@ -15,18 +15,31 @@ export const cues={
  loop:{field:'incoming_arc',values:['At least 3 m'],label:'incoming pre-bounce apex at least 3 m'},fh:{field:'wing',values:['Forehand'],label:'forehand contact'},bh:{field:'wing',values:['Backhand'],label:'backhand contact'},
  after_drop:{field:'previous_stroke',values:['Drop shot'],label:'following a drop shot'},after_approach:{field:'previous_approach',values:[1],label:'following an approach'}
 };
-export function filterBook(book,catalog,params){
+export const contextLabels={
+ break:'a break point',facing_break:'the hitter serving to save a break point',holding_break:'the hitter returning on a break point',
+ set:'a set point',match:'a match point',tiebreak:'a tiebreak',deuce:'serve from the deuce court',ad:'serve from the ad court',
+ first:'first-serve point',second:'second-serve point',third:'third shot of the point',fifth:'fifth shot of the point',
+ serving:'hitter was the server',returning:'hitter was the returner'
+};
+function meetsContext(context,tests,shot){
+ if(!context)return false;
+ const server=shot%2===1;
+ const flags={break:context[4]===1,facing_break:context[4]===1&&server,holding_break:context[4]===1&&!server,set:!!context[5],match:!!context[6],tiebreak:context[3]===1,deuce:context[2]==='deuce',ad:context[2]==='ad',first:context[1]===1,second:context[1]===2,third:shot===3,fifth:shot===5,serving:server,returning:!server};
+ return tests.every(key=>flags[key]);
+}
+export function filterBook(book,catalog,params,scoreBook={}){
  const idx=Object.fromEntries(book.fields.map((v,i)=>[v,i]));
  const get=(r,k)=>book.dictionaries[k]?.[r[idx[k]]]??r[idx[k]];
  const state=states[params.get('state')]||states.short_attack;
+ const contexts=(params.get('context')||'').split(',').filter(k=>contextLabels[k]);
  const criteria=Object.entries(state.filters);const custom=(params.get('cues')||'').split(',').filter(k=>cues[k]);
  criteria.push(...custom.map(k=>[cues[k].field,cues[k].values]));
  const player=params.get('player'),opponent=params.get('opponent'),tour=params.get('tour'),surface=params.get('surface'),year=params.get('year'),event=params.get('event');
  const allowed=book.dictionaries.match.map(mid=>{
    const m=catalog[mid]||{};return (!opponent||m.players?.some(p=>norm(p)===norm(opponent)))&&(!tour||m.tour===tour)&&(!surface||norm(m.surface)===norm(surface))&&(!year||mid.startsWith(year))&&(!event||norm(m.event).includes(norm(event)));
  });
- const rows=book.rows.filter(r=>allowed[r[idx.match]]&&(!player||norm(get(r,'hitter'))===norm(player))&&(!opponent||norm(get(r,'hitter'))!==norm(opponent))&&criteria.every(([k,vs])=>vs.includes(get(r,k))));
- return {get,rows,state,custom,idx};
+ const rows=book.rows.filter(r=>allowed[r[idx.match]]&&(!player||norm(get(r,'hitter'))===norm(player))&&(!opponent||norm(get(r,'hitter'))!==norm(opponent))&&criteria.every(([k,vs])=>vs.includes(get(r,k)))&&(!contexts.length||meetsContext(scoreBook[get(r,'match')]?.[get(r,'point')],contexts,get(r,'shot'))));
+ return {get,rows,state,custom,contexts,idx};
 }
 export function grouped(rows,key,get){
  const groups=new Map();

@@ -10,7 +10,7 @@ function linkFor(f){
 function go(f,push=true){
   if(f.key==='styles'){const p=new URLSearchParams();if(f.player)p.set('a',f.player);if(f.other)p.set('b',f.other);location.href='./styles.html?'+p;return;}
   if(f.key==='board'){
-    const p=new URLSearchParams();for(const k of ['state','cues','measure','player','opponent','tour','year','surface','event'])if(f[k])p.set(k,f[k]);location.href='./board.html?'+p;return;
+    const p=new URLSearchParams();for(const k of ['state','cues','context','measure','player','opponent','tour','year','surface','event'])if(f[k])p.set(k,f[k]);location.href='./board.html?'+p;return;
   }
   if(push)history.pushState(null,'',linkFor(f));
   status.textContent='';return load(f);
@@ -26,7 +26,7 @@ function unsupported(msg,f={}){
 }
 function court(options,total,mode){
   if(!['lane','landing'].includes(mode))return '';
-  const portion=labels=>{const n=options.filter(o=>labels.includes(o.label)).reduce((s,o)=>s+o.n,0);return n?pct(n,total):'—';};
+  const portion=labels=>{const n=options.filter(o=>labels.includes(o.label)).reduce((s,o)=>s+o.n,0);return pct(n,total);};
   const labels=['Forehand side',mode==='landing'?'Deep middle':'Middle','Backhand side'];
   const columnX=[97,240,383];const percent=labels.map(label=>portion([label]));
   return '<div><div class="court-box"><svg viewBox="0 0 480 237" role="img" aria-label="Target areas shown from the hitter’s view">'+
@@ -58,7 +58,8 @@ function showMatches(){
   box.querySelector('#next')?.addEventListener('click',()=>{matchPage++;showMatches();});box.querySelector('#previous')?.addEventListener('click',()=>{matchPage--;showMatches();});
 }
 function film(f){
-  const items=(current.films||[]).filter(x=>x.keys.includes(f.key)&&(!f.player||norm(x.player)===norm(f.player))&&(!f.opponent||norm(x.opponent)===norm(f.opponent))&&(!f.year||String(x.year)===f.year)&&(!f.tour||x.tour===f.tour)&&(!f.surface||x.surface===f.surface));
+  if(!selection?.n)return '';
+  const items=(current.films||[]).filter(x=>x.keys.includes(f.key)&&(!f.player||norm(x.player)===norm(f.player))&&(!f.opponent||norm(x.opponent)===norm(f.opponent))&&(!f.year||String(x.year)===f.year)&&(!f.tour||x.tour===f.tour)&&(!f.surface||x.surface===f.surface)&&(!f.event||norm(x.event)===norm(f.event)));
   const mode=questions[f.key][3];
   const relevant=mode==='landing'?items.filter(x=>x.landing===selection?.label):f.key==='drop_reply'||f.key==='video_drop_reply'?items.filter(x=>x.path===selection?.label):items;
   const e=relevant[filmIndex%relevant.length];if(!e)return '';
@@ -78,13 +79,14 @@ function render(){
   const onlyCourtBounds=source==='tracking'&&mode==='landing';
   const positiveMatches=data.matches.filter(m=>(m.options.get(selected.j)||0)>0).length;
   const comp=current.comp;
+  const sampleWins=selected.n?' The hitter won '+num(selected.won)+' of those '+num(selected.n)+' points ('+pct(selected.won,selected.n)+').':'';
   const otherN=comp?.opts.find(option=>option.label===selected.label)?.n||0;
   const comparison=comp?.total?num(otherN)+' of '+num(comp.total)+' ('+pct(otherN,comp.total)+') across '+num(comp.matches.length)+' matches.':'No matching observations.';
   answer.innerHTML='<h1>'+esc(title)+'</h1><p class="scope">'+(scope?esc(scope)+' · ':'')+num(data.total)+' observations · '+num(data.matches.length)+(data.matches.length===1?' match · ':' matches · ')+num(data.players)+(data.players===1?' hitter':' hitters')+'</p>'+
     '<div class="board'+(pic?'':' single')+'">'+pic+'<div class="rows">'+opts+'</div></div>'+
-    '<p class="focus-text"><strong>'+esc(selected.label)+'</strong> accounted for '+num(selected.n)+' of '+num(data.total)+' ('+pct(selected.n,data.total)+'). The hitter won '+num(selected.won)+' of those '+num(selected.n)+' points ('+pct(selected.won,selected.n)+'). This option appeared in '+num(positiveMatches)+' of '+num(data.matches.length)+(data.matches.length===1?' match.':' matches.')+'</p>'+
+    '<p class="focus-text"><strong>'+esc(selected.label)+'</strong> accounted for '+num(selected.n)+' of '+num(data.total)+' ('+pct(selected.n,data.total)+').'+sampleWins+' This option appeared in '+num(positiveMatches)+' of '+num(data.matches.length)+(data.matches.length===1?' match.':' matches.')+'</p>'+
     (comp?'<p class="focus-text"><strong>'+esc(f.compare)+'</strong> · '+comparison+'</p>':'')+
-    film(f)+(f.key==='short_approach'?'<p><a href="./board.html?state=short_attack">Follow the groundstroke approach and its next two shots →</a></p><p><a href="./points.html">See all 22 deep-middle landings on court →</a></p>':'')+'<p class="definition">'+esc(description)+'</p><button type="button" class="plain" id="toggle-matches" aria-expanded="'+viewMatches+'">'+(viewMatches?'Hide matches':'See the '+num(data.matches.length)+' matches')+'</button>'+
+    film(f)+(f.key==='short_approach'?'<p><a href="./board.html?state=short_attack">Follow the groundstroke approach and its next two shots →</a></p><p><a href="./points.html">See all 22 deep-middle landings on court →</a></p><p><a href="./passing.html">Did deep middle narrow the passing angle?</a></p>':'')+'<p class="definition">'+esc(description)+'</p><button type="button" class="plain" id="toggle-matches" aria-expanded="'+viewMatches+'">'+(viewMatches?'Hide matches':'See the '+num(data.matches.length)+' matches')+'</button>'+
     (viewMatches?'<div class="inline-form"><label for="match-filter">Find a match</label><input id="match-filter" value="'+esc(matchText)+'" placeholder="Player, event or year"></div><div id="matches-window"></div>':'')+
     '<p>'+goLink({...f,player:'',view:'players',choice:selected.label},'Which players used '+selected.label.toLowerCase()+' most often?')+'</p><p class="source-line">'+(onlyCourtBounds?'Missing and missed landings remain in the denominator. ':'')+'Point wins describe the situations in which players chose each shot. <a href="./study.html#definitions">How the counts work</a></p>';
   answer.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>{selection=data.opts.find(o=>o.j===Number(el.dataset.choice));render();});
@@ -102,7 +104,9 @@ function rankPlayers(selected){
 }
 async function load(f){
   const gen=++generation;
-  if(f.key==='forecast'){location.href='./forecast.html';return;}
+  if(f.key==='forecast'||f.key==='map'){location.href='./forecast.html'+(f.key==='map'?'?view=zones':'');return;}
+  if(f.key==='passing-study'){location.href='./passing.html';return;}
+  if(f.key==='unmeasured-slide'){location.href='./study.html#movement';return;}
   if(!questions[f.key]){
     const msg={'clarify-drop':'Did you mean the player hitting the drop shot, or the opponent chasing it? Those are different decisions.','unmeasured-slide':'Sliding requires foot and surface observations. The public lookup currently has ball-contact position and height.','unmeasured-spin':'Shot-specific spin direction and rpm need a rotation measurement. The tracking source reports a magnitude on some final strokes.','body_corridor':'A rally ball can land in the middle while the opponent is several metres away. A body target needs both players’ positions at the same instant.','measured_pace':'Point charts omit elapsed flight time. A speed estimate needs timed footage aligned to measured contacts.'}[f.key];
     unsupported(msg||'That situation has no published observations.',f);if(f.key==='clarify-drop')related.innerHTML=['drop_reply','drop_direction'].map(key=>goLink({...f,key},questions[key][0])).join('');return;
@@ -114,7 +118,10 @@ async function load(f){
     const [raw,cat,films]=await Promise.all([json('./data/questions/'+f.key+'.json.gz'),json('./data/'+files[source]+'.json'),json('./data/films.json')]);
     if(gen!==generation)return;
     const data=unpack(raw,cat,f),comp=f.compare?unpack(raw,cat,{...f,player:f.compare}):null;
-    current={f,source,data,cat,comp,films};selection=data.opts.find(o=>o.label===(f.choice||(f.key==='short_approach'?'Deep middle':'')))||null;filmIndex=0;viewMatches=false;matchPage=0;matchText='';render();
+    const requested=f.choice||(f.key==='short_approach'?'Deep middle':'');
+    const j=raw.choices.findIndex(label=>norm(label)===norm(requested));
+    if(j>=0&&data.total&&!data.opts.some(o=>o.j===j))data.opts.push({label:raw.choices[j],j,n:0,won:0});
+    current={f,source,data,cat,comp,films};selection=data.opts.find(o=>o.j===j)||null;filmIndex=0;viewMatches=false;matchPage=0;matchText='';render();
     titles(f,f.key==='short_approach'?['short_return_approach','short_come_in']:f.key.includes('drop')?['drop_reply_type','video_drop_reply','measured_drop_reply']:[]);
     document.title=questions[f.key][0]+' · Open Tennis Decisions';
   }catch(e){if(gen===generation)unsupported('The match data could not load. Refresh to try again.');}

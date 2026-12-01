@@ -29,6 +29,8 @@ python -m http.server --directory docs
 
 ## Reading the files
 
+The [field dictionary](DATA-DICTIONARY.md) defines the columns, units, missing values, join keys, raw references and percentage denominators.
+
 Shot 1 is the serve. A chart row is one match, point and shot. Multiple roles on a row are separated with a vertical bar. The target is the charted direction toward a band at the receiver’s baseline. Crosscourt and down the line use successive placements. The measured landing bands use bounce coordinates. A path and a target can answer different coaching questions. Player hand identifies the forehand or backhand side. It does not guarantee which stroke the receiver played.
 
 Each question has a small totals JSON and a compressed JSON containing the underlying match/player counts. A row starts with match index and player index. Each successive triple is choice index, number of observations and points won by the hitter. These tables retain missed or unknown shots where the situation definition permits them. Percentage denominators are question-specific. Point wins are descriptive.
@@ -70,3 +72,28 @@ python src/broadcast_camera.py cache --output docs/data
 ```
 
 For the camera check, place the three authorized full publisher videos from the F³Set test split in `cache/video`, named by the YouTube IDs in `annotations/broadcast-camera-review.csv`. The camera script samples each source from beginning to end with FFmpeg at 1 Hz. To reproduce the MJPEG intermediate used in the reported run, prepare each video with `ffmpeg -i SOURCE.mp4 -an -vf fps=1,scale=160:90 -c:v mjpeg -q:v 5 VIDEO_ID.avi`, then pass that folder with `--sampled`. Only the second-by-second predictions, review labels and source keys are distributed. A high end-court camera view includes both baselines in the normal elevated, centered playing angle. Live play and a camera angle are separate classifications.
+
+## Ask the published data locally
+
+The following queries use Python's standard library. Each one reports matched observations, distinct matches, option shares and point wins. The additional score file covers 17,995 distinct points contributing rally shots. Join it on `match` and `point`. Roles in the score file refer to the server (S) or returner (R). The `opportunity` field identifies who could close the game or tiebreak on that point. All scores precede the point.
+
+```sh
+python src/ask.py short-approach
+python src/ask.py short-attack --score break-point
+python src/ask.py short-approach --where 'landing=Deep middle' --by next_family
+python src/ask.py drop-reply --player 'Rafael Nadal' --by direction
+python src/ask.py all --where 'contact_height=Low' --where 'contact_side=Outside singles sideline' --where 'wing=Forehand' --by landing
+python src/score_context.py cache
+python src/shoe_review.py cache
+python src/passing_angles.py cache/derived --output docs/data
+```
+
+The score context joins pre-point chart scores to the tracking source’s server, winner, game, set, serve number, score and point number. On a deciding Australian Open tiebreak the minimum is ten, in the linked 2019–2021 matches. The shoe pilot publishes original pixel marks of the same leading shoe and per-frame camera calibration results. The review windows cover sixteen selected hitter contacts and support inspection of individual movement examples.
+
+The [offline research bundle](https://github.com/jerryshi042003/open-tennis-decisions/releases/download/v0.2.0/open-tennis-decisions-data.zip) includes the public tables, computations, source credits and an offline lookup. The original chart release remains independently available. For the six-match out-of-domain test, use the every-clip workflow. Download its six named artifacts into one directory and run `python src/combine_video.py DIRECTORY`. This checks that each match has predictions covering every available source clip. The camera scan covers the complete timelines of three separate official YouTube broadcasts. The contact-scoring denominator includes the explicitly annotated intervals.
+
+```sh
+python src/score_validation.py cache
+python src/passing_examples.py
+python src/release_bundle.py open-tennis-decisions-data.zip
+```
