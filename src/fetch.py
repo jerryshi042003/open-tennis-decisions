@@ -1,6 +1,8 @@
 """Acquire the pinned public inputs without downloading match footage."""
 import argparse
 import subprocess
+import time
+from urllib.error import HTTPError,URLError
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
@@ -13,8 +15,13 @@ def fetch_mcp(root):
     def get(name):
         url=f'https://raw.githubusercontent.com/JeffSackmann/tennis_MatchChartingProject/{MCP_SHA}/{name}'
         target=dest/name
-        with urlopen(url,timeout=120) as response:
-            payload=response.read()
+        for attempt in range(4):
+            try:
+                with urlopen(url,timeout=120) as response:payload=response.read()
+                break
+            except (HTTPError,URLError,TimeoutError) as error:
+                if attempt==3 or isinstance(error,HTTPError) and error.code not in (429,500,502,503,504):raise
+                time.sleep(2**attempt)
         if not payload.startswith(b'match_id,'):raise ValueError(f'Invalid input {url}')
         temp=target.with_suffix('.tmp');temp.write_bytes(payload);temp.replace(target)
     with ThreadPoolExecutor(3) as pool:list(pool.map(get,names))

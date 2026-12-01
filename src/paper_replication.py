@@ -23,7 +23,7 @@ def num(x):
 def score(x):
     return 4. if x in ('A','AD','Ad','Adv') else {'0':0.,'15':1.,'30':2.,'40':3.}.get(x,num(x))
 def build(root,derived,out):
-    current='';storage=[];ends={};source={}
+    current='';storage=[];source={}
     with gzip.open(derived/'tracking-shots.csv.gz','rt') as f:
         for r in csv.DictReader(f):
             mid=r['track_match']
@@ -40,7 +40,6 @@ def build(root,derived,out):
             # Three landing bands by previous bounce band form a nine-item style vocabulary.
             style=prev*3+k
             storage.append((mid,r['hitter_id'],r['season'],r['tour'],r['event'],s,r['point_id'],xs,after,ctx,style,int(r['won'])))
-            ends[(mid,r['point_id'])]=max(ends.get((mid,r['point_id']),0),s)
     # Determine actual following contact from the full stream. This separates
     # the still-live evaluation subset without adding it to model features.
     follows=set()
@@ -51,7 +50,7 @@ def build(root,derived,out):
     aus=np.array(['australian' in r[4].lower() for r in storage]);folds=np.array([fold(m) for m in mid])
     live=np.array([(r[0],r[6],r[5]) in follows for r in storage]);y=np.array([r[-1] for r in storage]);style=np.array([r[-2] for r in storage])
     raw=np.asarray([r[7] for r in storage],dtype=np.float32);after=np.asarray([r[8] for r in storage],dtype=np.float32);ctx=np.asarray([r[9] for r in storage],dtype=np.float32)
-    del storage,follows,ends
+    del storage,follows
     def profiles(train,targets):
         by=defaultdict(lambda:np.zeros(9));global_hist=np.bincount(style[train],minlength=9)+1
         prior=global_hist/global_hist.sum()
