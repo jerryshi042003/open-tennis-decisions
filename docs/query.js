@@ -32,6 +32,7 @@ function namedPlayers(q,names) {
   }
   for(const [surname,options] of choices){
     if(picks.some(p=>norm(p.name).endsWith(' '+surname)))continue;
+    if(surname==='cross'&&/\b(go|goes|going|went|hit|hits|play|plays|played) cross\b|\bcross court\b/.test(text))continue;
     if(options.length>1)return {error:'Which '+surname+'? Use a full name, such as '+options.slice(0,4).join(' or ')+'.'};
     picks.push({name:options[0],pos:text.indexOf(' '+surname+' ')});
   }
@@ -97,7 +98,7 @@ export function interpret(raw,names){
   const add=(pattern,cue)=>{if(pattern.test(q))cueKeys.push(cue);};
   add(/\blow\b|knee high/,'low');add(/\bhigh (?:short |incoming )?(?:ball|contact)|shoulder high/,'high');
   add(/waist|mid height/,'waist');add(/short (?:high |low )?(?:ball|bounce)|short and|short approaches?|short returns?|short forehand|short backhand/,'short');
-  add(/approach|coming in|come in|came in|followed? (?:it |the ball )?in/,'approach');
+  add(/approach|coming in|comes? in|came in|followed? (?:it |the ball )?in/,'approach');
   if(/stay(?:ed)? back|didn t come in/.test(q)){const a=cueKeys.indexOf('approach');if(a>=0)cueKeys.splice(a,1);cueKeys.push('back');}add(/opponent.{0,30}(?:outside|pulled wide|was wide)/,'opponent_wide');
   if(!cueKeys.includes('opponent_wide'))add(/outside (?:the )?(?:singles )?sideline|pulled wide|stretched wide/,'wide');
   add(/opponent.{0,28}(?:at net|at the net|near the net)/,'opponent_net');add(/inside (?:the )?baseline|stepped inside/,'inside');
@@ -129,13 +130,13 @@ export function interpret(raw,names){
   const people=namedPlayers(q,names);
   if(people.error)return people;
   if(people.picks.length>2)return {error:'Use one hitter and one opponent, or compare two hitters.'};
-  const [first,second]=people.picks;const compare=Boolean(second&&/compare|versus their|difference between/.test(q));
+  const [first,second]=people.picks;const compare=Boolean(second&&(/compare|versus their|difference between/.test(q)||(/\band\b/.test(q)&&!/\b(?:against|vs|versus|opponent)\b/.test(q))));
   const against=/\b(against|opponent|vs|versus)\b/.test(q);
   if(second&&!compare&&!against&&key!=='styles')return {error:'Use “compare” for two hitters, or “against” for a matchup.'};
   const onlyOpponent=first&&!second&&against&&new RegExp('(?:against|vs|versus) (?:[a-z]+ ){0,3}'+norm(first).split(' ').at(-1)+'\\b').test(q);
   const event=(/wimbledon/.test(q)?'Wimbledon':/roland garros|french open/.test(q)?'Roland Garros':/australian open|\bao\b/.test(q)?'Australian Open':/us open/.test(q)?'US Open':'');
   const ranking=/\bwho\b|which players|rank players|most often by player/.test(q)&&/used|go|went|hit|approach|rank|most often|body serve/.test(q);
-  const choice=/deep middle/.test(q)?'Deep middle':/backhand side|to the backhand/.test(q)?'Backhand side':/forehand side|to the forehand/.test(q)?'Forehand side':/body/.test(q)?'Body':/crosscourt|cross court/.test(q)?'Crosscourt':'';
+  const choice=/deep middle/.test(q)?'Deep middle':/backhand side|to the backhand/.test(q)?'Backhand side':/forehand side|to the forehand/.test(q)?'Forehand side':/body/.test(q)?'Body':/crosscourt|cross court|(?:go|goes|going|went|hit|hits|play|plays|played) cross\b/.test(q)?'Crosscourt':'';
   if(ranking&&withScore)return {error:'The player ranking uses all scores. To filter by score, name a hitter or ask for the choices across all hitters.'};
   return {key:ranking&&firstKey?firstKey:key,other:second||'',state,cues:cueKeys.join(','),context:contexts.join(','),measure,view:ranking?'players':'',choice,event,player:onlyOpponent?'':first||'',opponent:onlyOpponent?first:(!compare&&second)||'',compare:compare?second:'',
     tour:/\bwta\b|\bwomen\b/.test(q)?'w':/\batp\b|\bmen\b/.test(q)?'m':'',
