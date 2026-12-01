@@ -17,6 +17,7 @@ jobs:
       - run: python src/tracking.py cache --output cache/derived
       - run: python src/strategy.py cache/derived --output build
       - run: python src/position_book.py cache/derived --output build
+      - run: python src/rebound.py cache cache/derived --output build
       - uses: actions/upload-artifact@v4
         with:
           name: strategy

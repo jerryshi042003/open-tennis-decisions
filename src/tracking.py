@@ -15,7 +15,7 @@ SERVICE=6.40
 SIDELINE=4.115
 MIDDLE=SIDELINE*.40
 DEEP=(BASELINE+SERVICE)/2
-FIELDS='track_match chart_match point_id chart_point shot tour event season hitter_id hitter receiver opponent_hand won hit_depth hit_side hit_height previous_hit_depth previous_hit_side incoming_depth incoming_side incoming_peak incoming_net out_depth out_side peak net_height net_side path_angle target_lane depth_band baseline_lane ended_error in_bounds last_spin row_kind chart_approach chart_shot chart_code chart_depth chart_prev_type chart_prev_approach chart_wing'.split()
+FIELDS='track_match chart_match point_id chart_point shot tour event season hitter_id hitter receiver opponent_hand won hit_depth hit_side hit_height previous_hit_depth previous_hit_side incoming_depth incoming_side incoming_peak incoming_net out_depth out_side peak net_height net_side path_angle target_lane depth_band baseline_lane ended_error in_bounds last_spin row_kind chart_approach chart_shot chart_code chart_depth chart_prev_type chart_prev_approach chart_wing rebound_height rebound_travel incoming_rebound_height'.split()
 
 def number(v):
     try:
@@ -47,8 +47,9 @@ def landmarks(events):
     ball={'hit':hits[0]}
     for label,xyz in events:
         if label=='bounce':
-            ball['bounce']=xyz;break
-        if label in ('net','peak'):ball.setdefault(label,xyz)
+            ball.setdefault('bounce',xyz)
+        elif label=='peak' and 'bounce' in ball:ball.setdefault('rebound_peak',xyz)
+        elif label in ('net','peak') and 'bounce' not in ball:ball.setdefault(label,xyz)
     return ball
 
 def eligible_bounce(bounce,sign):
@@ -124,7 +125,9 @@ def build(root, output, limit=None, match=None, only_matches=None):
                               chart_shot=chartsh.get('shot',''),chart_code=chartsh.get('mcp_direction_code',''),
                               chart_depth=(chartsh.get('return_depth') if i==2 else chartsh.get('depth_code_undocumented')) or '',
                               chart_prev_type=prevchart.get('shot',''),chart_prev_approach=int(bool(prevchart.get('approach'))) if ck else '',
-                              chart_wing=chartsh.get('wing',''))
+                              chart_wing=chartsh.get('wing',''),rebound_height=b['rebound_peak'][2] if b.get('rebound_peak') and inbound else '',
+                              rebound_travel=math.dist(b['rebound_peak'][:2],bounce[:2]) if b.get('rebound_peak') and inbound else '',
+                              incoming_rebound_height=prev['rebound_peak'][2] if prev.get('rebound_peak') and incoming_in else '')
                     out.writerow(srow);audit['shot_rows']+=1;covered.add(mid)
                     if not ck:continue
                     audit['aligned_strokes']+=1

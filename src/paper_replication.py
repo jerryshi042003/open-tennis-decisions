@@ -34,7 +34,7 @@ def build(root,derived,out):
             pb=source[r['point_id']];s=int(r['shot']);serves=int(r['hitter_id']==pb['server_id'])
             xs=[num(r[k]) for k in FEATURES]
             after=[num(r[k]) for k in ('out_depth','out_side','peak','net_height','path_angle','net_side')]
-            ctx=[s,serves,num(pb['serve_num']),num(pb['set_num']),num(pb['game_num']),score(pb['server_score']),score(pb['returner_score']),int(pb['is_tiebreak']=='1'),num(pb['serve_speed_kph'])]
+            ctx=[s,serves,num(pb['serve_num']),num(pb['set_num']),num(pb['game_num']),score(pb['server_score']),score(pb['returner_score']),int(pb['is_tiebreak']=='1'),num((pb['serve_speed_kph'] or '').upper().replace('KPH','').strip())]
             k=['receiver-left','middle','receiver-right'].index(r['target_lane']);incoming=xs[6]
             prev=1 if abs(incoming)<=1.646 else 0 if incoming<0 else 2
             # Three landing bands by previous bounce band form a nine-item style vocabulary.
