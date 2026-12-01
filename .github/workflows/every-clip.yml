@@ -1,0 +1,36 @@
+name: Test every available research clip in six matches
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pixels:
+    strategy:
+      fail-fast: false
+      matrix:
+        match:
+          - wimbledon_2019_mens_final_djokovic_federer
+          - usopen_2015_mens_final_federer_djokovic
+          - usopen_2019_womens_final_andreescu_williams
+          - wimbledon_2018_womens_quarterfinal_williams_giorgi
+          - usopen_2019_womens_osaka_gauff
+          - wimbledon_2019_womens_final_halep_williams
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scikit-learn==1.7.2 opencv-python-headless==4.12.0.88 timm==0.9.16 tqdm einops edit-distance pandas==2.2.3
+      - run: python src/fetch.py cache --only f3
+      - run: python src/external_f3.py cache --output build --per-match 1000 --match "${{ matrix.match }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.match }}"
+          path: build/
+          retention-days: 7

@@ -24,7 +24,7 @@ NAMES={
 WEIGHTS='https://drive.usercontent.google.com/download?id=1QM9FSHpZ0e6WWaNepUdIsORc56B4GPEK&export=download&confirm=t'
 SHA='74539f80559615312aa3ad2631bfe96be4eff3f713dd05797340a9676c8711b8'
 
-def build(cache,out,limit):
+def build(cache,out,limit,match=None):
     cache.mkdir(exist_ok=True,parents=True);ann=cache/'external-test.json';get(BASE+'annotations-localization-test.json',ann)
     f3=cache/'f3/data/f3set-tennis';elements=(f3/'elements.txt').read_text().splitlines()
     membership=defaultdict(set)
@@ -42,6 +42,7 @@ def build(cache,out,limit):
         if c['metadata']['base_video'] in NAMES:groups[c['metadata']['base_video']].append(c)
     bymatch={};events=[];all_stats=Counter()
     for key,clips in sorted(groups.items()):
+        if match is not None and key!=match:continue
         stats=Counter();chosen=sorted(clips,key=lambda c:hashlib.sha256(c['id'].encode()).hexdigest())[:limit]
         for c in chosen:
             path=cache/(c['metadata']['video']+'.mp4');get(BASE+c['inputs'][0]['path'],path)
@@ -63,10 +64,11 @@ def build(cache,out,limit):
                 events.append([key,c['metadata']['video'],a['frame'],pred[j]['frame'],a['role'],a['style'],pred[j]['label']])
             stats['true_slices']+=sum(a['style'].endswith('_slice') for a in truth)
             stats['predicted_slices']+=sum(b['label'].split('_')[4]=='slice' for b in pred)
-        bymatch[key]=dict(split_in_f3set=sorted(membership[key]),counts=dict(stats));all_stats.update(stats);print(key,dict(stats),flush=True)
+        bymatch[key]=dict(available_clips=len(clips),split_in_f3set=sorted(membership[key]),counts=dict(stats));all_stats.update(stats);print(key,dict(stats),flush=True)
     dump(out/'external-model-audit.json',dict(source_revision=REV,weights_sha256=SHA,tolerance_ms=160,per_match_limit=limit,total=all_stats,matches=bymatch))
     columns='match clip reference_frame model_frame manual_role manual_style predicted'.split()
     with gz_writer(out/'external-model-pairs.csv.gz',columns) as f:f.writerows(dict(zip(columns,row)) for row in events)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('cache',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--per-match',type=int,default=12)
-    a=p.parse_args();build(a.cache,a.output,a.per_match)
+    p.add_argument('--match',choices=sorted(NAMES))
+    a=p.parse_args();build(a.cache,a.output,a.per_match,a.match)
