@@ -5,6 +5,7 @@ import gzip
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from counts import CountBook
 from common import DATA, dump, gz_writer, read_csv
 from notation import ParseError, annotate_geometry, parse_point, _serve_court
 
@@ -50,7 +51,7 @@ def selected(shots):
         if roles: yield i,sh,prev,roles
 
 def build(source, output=DATA):
-    meta=matches(source); counts=Counter(); parse_fail=Counter(); examples={}
+    meta=matches(source); serve_counts=CountBook(); counts=Counter(); parse_fail=Counter(); examples={}
     # Compact row signatures identify duplicate point IDs; omit contradictory records on both copies.
     from hashlib import blake2b
     def signature(row):
@@ -85,6 +86,15 @@ def build(source, output=DATA):
                 if any(s.get('terminal') for s in shots[:-1]):
                     counts['early_terminator']+=1;continue
                 counts['parsed_points']+=1; counts['rally_contacts']+=len(shots)-1
+                if shots[0].get('serve_in'):
+                    server=int(r['Svr'])-1;won=int(r['Svr']==r['PtWinner'])
+                    placement={'wide':'Wide','body':'Body','T':'T'}.get(shots[0].get('serve_placement'),'Unknown')
+                    for situation in ('body_serve','first_serve' if serve_number==1 else 'second_serve'):
+                        serve_counts.record(situation,mid,m['players'][server],placement,won)
+                    if placement=='Body':
+                        reply=shots[1] if len(shots)>1 else {}
+                        wing={'forehand':'Forehand','backhand':'Backhand'}.get(reply.get('wing'),'Uncoded return wing' if reply else 'No coded return')
+                        serve_counts.record('body_serve_reply',mid,m['players'][server],wing,won)
                 if len(shots)<2:continue
                 # The source point score can be server-relative or P1-relative; parity is invariant.
                 tb= r['Pts'].split('-')
@@ -110,7 +120,8 @@ def build(source, output=DATA):
     counts.update(input_matches=len(catalog),eligible_matches=len(touched),decision_matches=len(used),
                   conflicting_point_ids=len(ambiguous))
     dump(output/'chart-audit.json',dict(counts=counts,parse_failures=parse_fail,examples=examples))
-    dump(output/'matches.json',{k:meta[k] for k in sorted(used)})
+    dump(output/'matches.json',{k:meta[k] for k in sorted(touched)})
+    serve_counts.write(output/'questions')
     return counts
 
 if __name__=='__main__':
