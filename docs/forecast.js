@@ -14,7 +14,7 @@ function render(){
  const probs=predict(models.landing,state),win=predict(models.point_win,state)[1];
  document.querySelector('#case-name').textContent=c.title;
  const hit=pt(-state[0],state[1]),opp=pt(state[3],state[4]),bounce=pt(-state[5],state[6]);
- const border=pt(-11.885,-5.485);
+ const border=pt(-11.885,5.485);
  const paint=[line(-11.885,-4.115,11.885,-4.115),line(-11.885,4.115,11.885,4.115),line(-6.4,-4.115,-6.4,4.115),line(6.4,-4.115,6.4,4.115),line(-6.4,0,6.4,0)].join(' ');
  const ball=(p,r,color)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="#233f53" stroke-width="1.5" fill="'+color+'"/>';
  body.innerHTML='<svg class="model-court" id="space" viewBox="0 0 440 236" tabindex="0" role="application" aria-label="Move the hitter contact with arrow keys or tap on the left half">'+

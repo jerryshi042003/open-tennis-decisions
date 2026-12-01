@@ -31,9 +31,9 @@ function court(options,total,mode){
   const columnX=[97,240,383];const percent=labels.map(label=>portion([label]));
   return '<div><div class="court-box"><svg viewBox="0 0 480 237" role="img" aria-label="Target areas shown from the hitter’s view">'+
     '<rect width="480" height="237" fill="#e7ecef"/><rect x="30" y="29" width="420" height="194" fill="#c2d4df"/><rect x="52" y="29" width="376" height="194" fill="#a3bdcc"/>'+
-    (mode==='landing'?'<rect x="165" y="30" width="150" height="45" fill="#7699b2"/>':'<rect x="165" y="30" width="150" height="192" fill="#acc6d5"/>')+
+    (mode==='landing'?'<rect x="165" y="30" width="150" height="47" fill="#7699b2"/>':'<rect x="165" y="30" width="150" height="192" fill="#acc6d5"/>')+
     '<path d="M30 223V29H450V223 M52 223V29 M428 223V29 M52 118H428 M240 118V223 M30 221H450" fill="none" stroke="white" stroke-width="3"/>'+
-    '<g fill="#152f41" font-family="Arial,sans-serif" text-anchor="middle">'+labels.map((l,i)=>'<text x="'+columnX[i]+'" y="54" font-size="15">'+l+'</text><text x="'+columnX[i]+'" y="82" font-weight="700" font-size="26">'+percent[i]+'</text>').join('')+'</g>'+
+    '<g fill="#152f41" font-family="Arial,sans-serif" text-anchor="middle">'+labels.map((l,i)=>'<text x="'+columnX[i]+'" y="48" font-size="15">'+l+'</text><text x="'+columnX[i]+'" y="72" font-weight="700" font-size="24">'+percent[i]+'</text>').join('')+'</g>'+
     '<text x="240" y="184" text-anchor="middle" fill="#34536a" font-family="Arial,sans-serif" font-size="15">Receiver’s court</text></svg></div>'+
     '<p class="court-caption">Hitter’s view. Left-handed receivers are reflected so the two wings line up.</p></div>';
 }
@@ -76,14 +76,15 @@ function render(){
   const opts=data.opts.map(o=>'<button type="button" class="result-row" data-choice="'+o.j+'" aria-pressed="'+(o.j===selection.j)+'"><span class="label">'+esc(o.label)+'</span><span class="pct">'+pct(o.n,data.total)+'</span><span class="bar"><i style="width:'+100*o.n/data.total+'%"></i></span></button>').join('');
   const pic=court(data.opts,data.total,mode);
   const onlyCourtBounds=source==='tracking'&&mode==='landing';
+  const positiveMatches=data.matches.filter(m=>(m.options.get(selected.j)||0)>0).length;
   const comp=current.comp;
   const otherN=comp?.opts.find(option=>option.label===selected.label)?.n||0;
   const comparison=comp?.total?num(otherN)+' of '+num(comp.total)+' ('+pct(otherN,comp.total)+') across '+num(comp.matches.length)+' matches.':'No matching observations.';
   answer.innerHTML='<h1>'+esc(title)+'</h1><p class="scope">'+(scope?esc(scope)+' · ':'')+num(data.total)+' observations · '+num(data.matches.length)+(data.matches.length===1?' match · ':' matches · ')+num(data.players)+(data.players===1?' hitter':' hitters')+'</p>'+
     '<div class="board'+(pic?'':' single')+'">'+pic+'<div class="rows">'+opts+'</div></div>'+
-    '<p class="focus-text"><strong>'+esc(selected.label)+'</strong> accounted for '+num(selected.n)+' of '+num(data.total)+' ('+pct(selected.n,data.total)+'). The hitter won '+num(selected.won)+' of those '+num(selected.n)+' points ('+pct(selected.won,selected.n)+').</p>'+
+    '<p class="focus-text"><strong>'+esc(selected.label)+'</strong> accounted for '+num(selected.n)+' of '+num(data.total)+' ('+pct(selected.n,data.total)+'). The hitter won '+num(selected.won)+' of those '+num(selected.n)+' points ('+pct(selected.won,selected.n)+'). This option appeared in '+num(positiveMatches)+' of '+num(data.matches.length)+(data.matches.length===1?' match.':' matches.')+'</p>'+
     (comp?'<p class="focus-text"><strong>'+esc(f.compare)+'</strong> · '+comparison+'</p>':'')+
-    film(f)+(f.key==='short_approach'?'<p><a href="./board.html?state=short_attack">Follow the groundstroke approach and its next two shots →</a></p>':'')+'<p class="definition">'+esc(description)+'</p><button type="button" class="plain" id="toggle-matches" aria-expanded="'+viewMatches+'">'+(viewMatches?'Hide matches':'See the '+num(data.matches.length)+' matches')+'</button>'+
+    film(f)+(f.key==='short_approach'?'<p><a href="./board.html?state=short_attack">Follow the groundstroke approach and its next two shots →</a></p><p><a href="./points.html">See all 22 deep-middle landings on court →</a></p>':'')+'<p class="definition">'+esc(description)+'</p><button type="button" class="plain" id="toggle-matches" aria-expanded="'+viewMatches+'">'+(viewMatches?'Hide matches':'See the '+num(data.matches.length)+' matches')+'</button>'+
     (viewMatches?'<div class="inline-form"><label for="match-filter">Find a match</label><input id="match-filter" value="'+esc(matchText)+'" placeholder="Player, event or year"></div><div id="matches-window"></div>':'')+
     '<p>'+goLink({...f,player:'',view:'players',choice:selected.label},'Which players used '+selected.label.toLowerCase()+' most often?')+'</p><p class="source-line">'+(onlyCourtBounds?'Missing and missed landings remain in the denominator. ':'')+'Point wins describe the situations in which players chose each shot. <a href="./study.html#definitions">How the counts work</a></p>';
   answer.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>{selection=data.opts.find(o=>o.j===Number(el.dataset.choice));render();});

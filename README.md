@@ -56,3 +56,17 @@ The public workflow files pin Python, scikit-learn, OpenCV and the CPU PyTorch p
 For the four-match body pilot, fetch the original [TennisCourtDetector](https://github.com/yastrebksv/TennisCourtDetector/tree/e5cd4f1ce26b15361700d3d89e068cbf0e82749e) repository into `cache/court-detector` and its linked checkpoint into `cache/court-weights.pt`. Place the original [YOLOv10n ONNX checkpoint](https://huggingface.co/onnx-community/yolov10n/tree/57657320425ee34056408a57ad9d29c4d4815bd8) at `cache/yolo10n.onnx`. The input videos belong in `cache/video/VIDEO_ID.mp4`. Run `python src/body_geometry.py cache --work cache/join --output docs/data`. The script checks painted lines withheld from its outer-boundary refinement. The checked manual foot marks are in `annotations/receiver-feet-review.csv`.
 
 Original project code is available under the MIT license. Source videos, source annotations, checkpoints and third-party software retain their own terms.
+
+## Additional independent checks
+
+The pinned [Grand Slam website archive](https://huggingface.co/datasets/Aneeshers/tennis-sackmann-archive/blob/8ac86f7c62889b5d5c4cfec4c6403edcb8c5d993/slam_pointbypoint/UPSTREAM_README.md) supplies net and serve fields independent of chart notation. The full match's ordered server and winner sequence must agree before the build counts a comparison. The STATS point-winner recreation uses pre-contact, post-bounce, training-only style and score stages. Its final stage includes measurements after the stroke. The forecasting demo uses predictors available at contact.
+
+```sh
+python src/tournament_audit.py cache --output docs/data
+python src/paper_replication.py cache cache/derived --output docs/data
+python src/coverage.py
+python src/spatial_map.py cache/derived --output docs/data
+python src/broadcast_camera.py cache --output docs/data
+```
+
+For the camera check, place the three authorized full publisher videos from the F³Set test split in `cache/video`, named by the YouTube IDs in `annotations/broadcast-camera-review.csv`. The camera script samples each source from beginning to end with FFmpeg at 1 Hz. To reproduce the MJPEG intermediate used in the reported run, prepare each video with `ffmpeg -i SOURCE.mp4 -an -vf fps=1,scale=160:90 -c:v mjpeg -q:v 5 VIDEO_ID.avi`, then pass that folder with `--sampled`. Only the second-by-second predictions, review labels and source keys are distributed. A high end-court camera view includes both baselines in the normal elevated, centered playing angle. Live play and a camera angle are separate classifications.
