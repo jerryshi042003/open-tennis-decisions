@@ -34,3 +34,25 @@ Shot 1 is the serve. A chart row is one match, point and shot. Multiple roles on
 Each question has a small totals JSON and a compressed JSON containing the underlying match/player counts. A row starts with match index and player index. Each successive triple is choice index, number of observations and points won by the hitter. These tables retain missed or unknown shots where the situation definition permits them. Percentage denominators are question-specific. Point wins are descriptive.
 
 In the browser, `forecast-core.js` evaluates the exported sklearn trees. `forecast-checks.json` contains reference probabilities from Python. The audit files in `docs/data/` record coverage, exclusions and validation.
+
+## Position book and video checks
+
+The [position book](https://jerryshi042003.github.io/open-tennis-decisions/data/position-book.csv.gz) contains 81,230 coarse rally observations in 155 matched singles matches. Its 25 columns identify the match, point, shot, hitter, observed stroke and approach, positions, height and incoming arc, measured landing, two subsequent contacts and the point winner. The opponent position is their previous contact. Heights at or below 0.65 m are low and heights at or above 1.40 m are high. Depth bands end at 6.40, 9.1425 and 11.885 m. Outgoing directions, following contacts and point winners are response fields. Exclude them when fitting a pre-contact model. The chart-derived position book carries the same CC BY-NC-SA 4.0 attribution as the chart release.
+
+```sh
+python src/strategy.py cache/derived
+python src/position_book.py cache/derived
+python src/rebound.py cache cache/derived
+python src/curated_cases.py
+python src/style_neighbors.py docs/data
+python src/video_labels.py cache --work cache/join
+python src/video_geometry.py cache --work cache/join
+python src/broadcast_benchmark.py cache/broadcast --output docs/data
+python src/external_f3.py cache --output docs/data
+```
+
+The public workflow files pin Python, scikit-learn, OpenCV and the CPU PyTorch packages used for their respective tests. The [second event benchmark](https://huggingface.co/datasets/OpenSportsLab/soccernetpro-localization-tennis/tree/98b9eb70b0dfc60c7ae342309b466ba05d68765d) provides original source clips and manual reference events. Its dataset card lists AGPL-3.0. Download those materials from their publisher under the applicable terms. The original probability outputs and evaluations identify the input clip and reference time. They contain no match footage.
+
+For the four-match body pilot, fetch the original [TennisCourtDetector](https://github.com/yastrebksv/TennisCourtDetector/tree/e5cd4f1ce26b15361700d3d89e068cbf0e82749e) repository into `cache/court-detector` and its linked checkpoint into `cache/court-weights.pt`. Place the original [YOLOv10n ONNX checkpoint](https://huggingface.co/onnx-community/yolov10n/tree/57657320425ee34056408a57ad9d29c4d4815bd8) at `cache/yolo10n.onnx`. The input videos belong in `cache/video/VIDEO_ID.mp4`. Run `python src/body_geometry.py cache --work cache/join --output docs/data`. The script checks painted lines withheld from its outer-boundary refinement. The checked manual foot marks are in `annotations/receiver-feet-review.csv`.
+
+Original project code is available under the MIT license. Source videos, source annotations, checkpoints and third-party software retain their own terms.

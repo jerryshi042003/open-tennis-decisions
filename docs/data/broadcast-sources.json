@@ -1,0 +1,101 @@
+[
+  {
+    "video": "9slLFh6h8a0",
+    "title": "Aryna Sabalenka v Donna Vekic Full Match | Australian Open 2023 Quarterfinal",
+    "channel": "Australian Open",
+    "seconds": 5444.04,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "AnWCIikbiO0",
+    "title": "Naomi Osaka vs Jennifer Brady Full Match | Australian Open 2021 Final",
+    "channel": "Australian Open",
+    "seconds": 4758.04,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "FY1DeATclio",
+    "title": "Sofia Kenin vs Garbi\u00f1e Muguruza Full Match | Australian Open 2020 Final",
+    "channel": "Australian Open",
+    "seconds": 7954.04,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "Lg2_-XjjvyY",
+    "title": "Emma Raducanu vs Maria Sakkari Full Match | 2021 US Open Semifinal",
+    "channel": "US Open Tennis Championships",
+    "seconds": 4497.025,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "30000/1001"
+    }
+  },
+  {
+    "video": "MG-RjlqyaJI",
+    "title": "Novak Djokovic vs Daniil Medvedev Full Match | Australian Open 2021 Final",
+    "channel": "Australian Open",
+    "seconds": 7266.16,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "O2mLrGQ6tto",
+    "title": "Ons Jabeur v Caroline Wozniacki Full Match | Australian Open 2020 Third Round",
+    "channel": "Australian Open",
+    "seconds": 7210.96,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "OWBdi9uwMVw",
+    "title": "Roger Federer vs Novak Djokovic | 2014 Wimbledon Final Replayed",
+    "channel": "Wimbledon",
+    "seconds": 14273.2,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "i29zruv8mKc",
+    "title": "Novak Djokovic v Roger Federer Full Match | Australian Open 2020 Semifinal",
+    "channel": "Australian Open",
+    "seconds": 6928.8,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    }
+  },
+  {
+    "video": "saFt_DHs3aA",
+    "title": "Nadal In Stunning Form & Defeats Djokovic In Iconic 2020 Final! | Roland Garros Rewind | Eurosport",
+    "channel": "Eurosport Tennis",
+    "seconds": 9110.266,
+    "video_stream": {
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "30/1"
+    }
+  }
+]

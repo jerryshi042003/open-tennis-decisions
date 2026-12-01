@@ -16,23 +16,12 @@ def build(root,work,out):
     ids={mid for mid,_,_ in times};_,matchmap=tracking_matches(root)
     subset={k for k,v in matchmap.items() if v[0] in ids}
     track_build(root,work/'cross-track',only_matches=subset)
-    counts=Counter();book=CountBook();example={};matched=set();vis=set()
-    fields='match_id point shot video_id clip frame next_frame fps track_match point_id hitter receiver hit_height hit_depth hit_side out_depth out_side net_side angle mean_kph peak incoming_depth target_lane chart_type approach prev_approach prev_type won'.split()
-    with gzip.open(work/'cross-track/tracking-shots.csv.gz','rt') as inp,gz_writer(work/'geometry-clocks.csv.gz',fields) as joined:
-        for r in csv.DictReader(inp):
-            k=(r['chart_match'],r['chart_point'],r['shot']);x=times.get(k)
-            if not x:continue
-            counts['paired_contacts']+=1;matched.add(k[0])
-            if not x['next_frame'] or r['in_bounds']!='1' or r['ended_error']=='1':
-                counts['no_observed_flight_to_reply']+=1;continue
-            # The next opponent's impact must exist and match the next video event.
-            # The cached row for that next hit carries its own coordinates in the opposite orientation.
-            # Collected in a second compact pass below via per-match shot indexing.
-    return compute_paces(work,out,times,counts,matched)
+    return compute_paces(work,out,times)
 
-def compute_paces(work,out,times,counts,matched):
+def compute_paces(work,out,times):
+    counts=Counter();matched=set()
     fields='match_id point shot video_id clip frame next_frame fps track_match point_id hitter receiver hit_height hit_depth hit_side out_depth out_side net_side angle mean_kph peak incoming_depth target_lane chart_type approach prev_approach prev_type won'.split()
-    book=CountBook();examples={};complete_matches=set();narrow=[];files=work/'cross-track'
+    book=CountBook();examples={};complete_matches=set();files=work/'cross-track'
     def store(previous,current,joined):
         r=previous
         if r['track_match']!=current['track_match'] or r['point_id']!=current['point_id'] or int(r['shot'])+1!=int(current['shot']):return
@@ -60,8 +49,20 @@ def compute_paces(work,out,times,counts,matched):
     with gzip.open(files/'tracking-shots.csv.gz','rt') as f,gz_writer(work/'geometry-clocks.csv.gz',fields) as joined:
         prev=None
         for current in csv.DictReader(f):
+            key=(current['chart_match'],current['chart_point'],current['shot'])
+            stamp=times.get(key)
+            if stamp:
+                counts['paired_contacts']+=1;matched.add(key[0])
+                if not stamp['next_frame'] or current['in_bounds']!='1' or current['ended_error']=='1':
+                    counts['no_observed_flight_to_reply']+=1
             if prev:store(prev,current,joined)
             prev=current
+    # Distribute original derived measurements and source locators. Raw path
+    # landmarks remain in the upstream repository.
+    cols='match_id point shot video_id frame next_frame fps hitter receiver mean_kph angle approach prev_type won'.split()
+    with gzip.open(work/'geometry-clocks.csv.gz','rt') as source,gz_writer(out/'timed-flights.csv.gz',cols) as public:
+        for row in csv.DictReader(source):
+            public.writerow({k:row[k] for k in cols})
     book.write(out/'questions')
     counts.update(matches_with_paired_contacts=len(matched),matches_with_timed_flights=len(complete_matches))
     dump(out/'pace-audit.json',dict(counts=counts,examples=examples));print(dict(counts),flush=True)

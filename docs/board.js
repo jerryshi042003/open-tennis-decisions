@@ -1,0 +1,38 @@
+import {json,num,pct,esc} from './query.js';
+import {states,cues,filterBook,grouped} from './board-core.js';
+const host=document.getElementById('position');
+const params=new URLSearchParams(location.search);
+const [book,catalog,cases]=await Promise.all([json('./data/position-book.json.gz'),json('./data/matches.json'),json('./data/style-cases.json')]);
+const {get,rows,state,custom}=filterBook(book,catalog,params);
+const first=({stroke:'stroke',direction:'direction',landing:'landing'})[params.get('measure')]||state.first||'landing';
+const steps=[first,'next_family','third_family'];
+const headings=['What did the hitter do?','How did the opponent reply?','What did the original hitter play next?'];
+const picks=[params.get('move'),params.get('reply')].filter(v=>v!==null);
+let showExamples=false;
+function navigate(){
+ ['move','reply'].forEach((key,i)=>{if(picks[i])params.set(key,picks[i]);else params.delete(key);});
+ const url=new URL(location.href);url.search=params;history.pushState(null,'',url);showExamples=false;render();
+}
+function render(){
+ let slice=rows;let trace='';
+ for(let i=0;i<picks.length;i++){const previous=slice;slice=slice.filter(r=>get(r,steps[i])===picks[i]);trace+='<li>'+esc(picks[i])+' · '+num(slice.length)+' of '+num(previous.length)+' ('+pct(slice.length,previous.length)+')</li>';}
+ const depth=picks.length,key=steps[depth],opts=grouped(slice,key,get);const matches=new Set(slice.map(r=>get(r,'match'))).size;
+ const players=new Set(slice.map(r=>get(r,'hitter'))).size;
+ const eligible=slice.length===0?'No matching observations.':num(slice.length)+' observations · '+matches+(matches===1?' match':' matches')+' · '+players+(players===1?' hitter':' hitters');
+ const scope=[...['player','opponent','tour','surface','year','event'].map(k=>params.get(k)&&((k==='opponent'?'against ':'')+({m:'Men',w:'Women'}[params.get(k)]||params.get(k)))),...custom.map(c=>cues[c].label)].filter(Boolean);
+ const finished=depth>0&&picks.at(-1)==='No further tracked contact';
+ const filmed=cases.find(c=>slice.some(r=>get(r,'match')===c.record.match&&get(r,'point')===Number(c.record.point)&&get(r,'shot')===Number(c.record.shot)));
+ const sample=showExamples?slice.slice().sort((a,b)=>String(get(a,'match')).localeCompare(String(get(b,'match')))||get(a,'point')-get(b,'point')).filter((r,i,arr)=>!i||get(arr[i-1],'match')!==get(r,'match')).slice(0,5):[];
+ host.innerHTML='<p><strong>'+esc(state.title)+'</strong>. '+esc(state.explain)+'</p>'+(scope.length?'<p>'+esc(scope.join(' · '))+'</p>':'')+
+ (trace?'<ol class="trace">'+trace+'</ol>':'')+'<h2>'+esc(finished?'The tracked sequence ended':headings[depth])+'</h2><p class="scope">'+eligible+'</p>'+
+ (!finished?'<div class="rows branch-rows">'+opts.map(o=>{const inside='<span>'+esc(o.label)+'</span><b>'+pct(o.n,slice.length)+'</b><span class="branch-count">'+num(o.n)+' of '+num(slice.length)+(depth<2?' →':'')+'</span><span class="bar"><i style="width:'+100*o.n/slice.length+'%"></i></span>';return depth<2?'<button type="button" class="result-row" data-pick="'+esc(o.label)+'">'+inside+'</button>':'<div class="result-row">'+inside+'</div>';}).join('')+'</div>':'')+
+ (slice.length?'<p>The original hitter won '+num(slice.reduce((a,r)=>a+get(r,'won'),0))+' of these '+num(slice.length)+' points ('+pct(slice.reduce((a,r)=>a+get(r,'won'),0),slice.length)+').</p>':'')+
+ (filmed?'<p class="source-clip">'+esc(filmed.actual)+' <a target="_blank" rel="noopener" href="'+esc(filmed.url)+'">Watch the point ↗</a></p>':'')+
+ (depth?'<button class="plain" id="back-move">← Previous move</button> ':'')+(slice.length?'<button class="plain" id="examples">'+(showExamples?'Hide':'See')+' source points</button>':'')+
+ (showExamples?'<ul class="match-list">'+sample.map(r=>{const m=get(r,'match');return '<li><a target="_blank" rel="noopener" href="https://www.tennisabstract.com/charting/'+encodeURIComponent(m)+'.html">'+esc(catalog[m]?.players?.join(' vs. ')||m)+'</a><span>Point '+get(r,'point')+', shot '+get(r,'shot')+' · '+esc(get(r,'hitter'))+' · '+esc(get(r,'stroke'))+'</span></li>';}).join('')+'</ul>':'')+
+ '<section><h2>Start from another situation</h2><div id="related">'+Object.entries(states).filter(([k,v])=>k!=="all"&&v!==state).map(([k,v])=>'<a class="ask-link" href="?state='+k+'">'+esc(v.title)+'</a>').join('')+'</div></section>';
+ host.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{picks.push(b.dataset.pick);navigate();});
+ host.querySelector('#back-move')?.addEventListener('click',()=>{picks.pop();navigate();});
+ host.querySelector('#examples')?.addEventListener('click',()=>{showExamples=!showExamples;render();});
+}
+window.addEventListener('popstate',()=>location.reload());render();

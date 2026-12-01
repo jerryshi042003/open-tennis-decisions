@@ -1,6 +1,66 @@
 [
   {
     "keys": [
+      "short_approach",
+      "short_ball",
+      "measured_approach",
+      "short_return_approach",
+      "short_return",
+      "deep_middle_next",
+      "short_approach_sequence",
+      "short_approach_waist",
+      "chart_approach"
+    ],
+    "landing": "Deep middle",
+    "player": "Ons Jabeur",
+    "opponent": "Caroline Wozniacki",
+    "tour": "w",
+    "surface": "hard",
+    "year": 2020,
+    "video": "O2mLrGQ6tto",
+    "second": 3088,
+    "clock": "51:28",
+    "label": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead."
+  },
+  {
+    "keys": [
+      "short_approach",
+      "short_ball",
+      "measured_approach",
+      "deep_middle_next",
+      "short_approach_sequence"
+    ],
+    "landing": "Deep middle",
+    "player": "Novak Djokovic",
+    "opponent": "Roger Federer",
+    "tour": "m",
+    "surface": "hard",
+    "year": 2020,
+    "video": "i29zruv8mKc",
+    "second": 5999,
+    "clock": "1:39:59",
+    "label": "Djokovic lobs over Federer and follows the ball in. It lands 29 cm from center, 1.19 m inside the baseline. Federer tries a tweener and nets it."
+  },
+  {
+    "keys": [
+      "drop_reply",
+      "drop_reply_type",
+      "video_drop_reply",
+      "video_drop_reply_type"
+    ],
+    "path": "Crosscourt",
+    "player": "Garbine Muguruza",
+    "opponent": "Sofia Kenin",
+    "tour": "w",
+    "surface": "hard",
+    "year": 2020,
+    "video": "FY1DeATclio",
+    "second": 3969,
+    "clock": "1:06:09",
+    "label": "Kenin drops a backhand. Muguruza sprints forward and slices a forehand crosscourt. Kenin reaches it and the point continues."
+  },
+  {
+    "keys": [
       "drop_direction",
       "drop_target",
       "video_drop_direction"
@@ -30,7 +90,8 @@
     "label": "Djokovic reaches Federer’s drop and slices the forehand back down the line. Federer wins with the next backhand.",
     "video": "i29zruv8mKc",
     "second": 577,
-    "clock": "9:37"
+    "clock": "9:37",
+    "path": "Down the line"
   },
   {
     "keys": [
@@ -55,7 +116,8 @@
     "label": "Federer takes the short return toward Djokovic’s backhand side and follows it in. The approach averaged 79 km/h through the bounce.",
     "video": "i29zruv8mKc",
     "second": 2472,
-    "clock": "41:12"
+    "clock": "41:12",
+    "landing": "Backhand side"
   },
   {
     "keys": [
@@ -80,7 +142,8 @@
     "label": "Osaka attacks a service-box return toward Brady’s forehand side. The approach averaged 67 km/h through the bounce.",
     "video": "AnWCIikbiO0",
     "second": 675,
-    "clock": "11:15"
+    "clock": "11:15",
+    "landing": "Forehand side"
   },
   {
     "keys": [
@@ -102,6 +165,7 @@
     "label": "Djokovic follows a short ball toward Medvedev’s forehand side. The approach averaged 102 km/h through the bounce.",
     "video": "MG-RjlqyaJI",
     "second": 1925,
-    "clock": "32:05"
+    "clock": "32:05",
+    "landing": "Forehand side"
   }
 ]
