@@ -1,0 +1,27 @@
+name: Measure available and observed passing angles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.7.2
+      - run: python src/fetch.py cache --only mcp
+      - run: python src/fetch.py cache --only tracking
+      - run: python src/tracking.py cache --output cache/derived
+      - run: python src/passing_angles.py cache/derived --output build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: passing-angles
+          path: build/
+          retention-days: 7
