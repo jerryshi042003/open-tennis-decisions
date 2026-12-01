@@ -22,7 +22,7 @@ def metrics(y,probs):
 
 def serialize(model):
     def nodes(pred):
-        return [[int(n['feature_idx']),float(n['num_threshold']),bool(n['missing_go_to_left']),int(n['left']),int(n['right']),float(n['value']),bool(n['is_leaf'])] for n in pred.nodes]
+        return [[int(n['feature_idx']),float(n['num_threshold']) if np.isfinite(n['num_threshold']) else None,bool(n['missing_go_to_left']),int(n['left']),int(n['right']),float(n['value']),bool(n['is_leaf'])] for n in pred.nodes]
     return {'features':FEATURES,'base':model._baseline_prediction.ravel().tolist(),'trees':[[nodes(tree) for tree in step] for step in model._predictors]}
 
 def fit(train, test, task):
