@@ -61,7 +61,15 @@ function film(f){
   if(!selection?.n)return '';
   const items=(current.films||[]).filter(x=>x.keys.includes(f.key)&&(!f.player||norm(x.player)===norm(f.player))&&(!f.opponent||norm(x.opponent)===norm(f.opponent))&&(!f.year||String(x.year)===f.year)&&(!f.tour||x.tour===f.tour)&&(!f.surface||x.surface===f.surface)&&(!f.event||norm(x.event)===norm(f.event)));
   const mode=questions[f.key][3];
-  const relevant=mode==='landing'?items.filter(x=>x.landing===selection?.label):f.key==='drop_reply'||f.key==='video_drop_reply'?items.filter(x=>x.path===selection?.label):items;
+  let relevant=mode==='landing'?items.filter(x=>x.landing===selection?.label):f.key==='drop_reply'||f.key==='video_drop_reply'?items.filter(x=>x.path===selection?.label):items;
+  if(current.source==='video'){
+    const matches=new Set(current.data.matches.map(m=>m.mid));
+    relevant=(current.locators[f.key]||[]).filter(row=>row.choice===selection.label&&matches.has(row.match)&&(!f.player||norm(row.player)===norm(f.player))&&(!f.opponent||norm(row.player)!==norm(f.opponent))).map(row=>{
+      const second=Math.max(0,Math.floor(row.sec)-2);
+      const clock=Math.floor(second/60)+':'+String(second%60).padStart(2,'0');
+      return {video:row.video,second,clock,label:matchName(row.match,current.cat[row.match])+'. '+row.player+' · shot '+row.shot+' · '+row.choice+' (source annotation).'};
+    });
+  }
   const e=relevant[filmIndex%relevant.length];if(!e)return '';
   return '<section class="film"><h2>One point on film</h2><p>'+esc(e.label)+'</p><button type="button" id="play-film">Play from '+esc(e.clock)+' ▷</button> <a href="https://www.youtube.com/watch?v='+esc(e.video)+'&amp;t='+e.second+'s" target="_blank" rel="noopener">Open on YouTube</a> '+(relevant.length>1?'<button class="plain" id="next-film">Next filmed point</button>':'')+'<div id="film-player" data-video="'+esc(e.video)+'" data-second="'+e.second+'"></div></section>';
 }
@@ -115,13 +123,13 @@ async function load(f){
   if(!current)answer.innerHTML='<h1>'+esc(questions[f.key][0])+'</h1><p>Loading match counts…</p>';
   const source=questions[f.key][2];
   try{
-    const [raw,cat,films]=await Promise.all([json('./data/questions/'+f.key+'.json.gz'),json('./data/'+files[source]+'.json'),json('./data/films.json')]);
+    const [raw,cat,films,locators]=await Promise.all([json('./data/questions/'+f.key+'.json.gz'),json('./data/'+files[source]+'.json'),json('./data/films.json'),source==='video'?json('./data/video-locators.json'):{}]);
     if(gen!==generation)return;
     const data=unpack(raw,cat,f),comp=f.compare?unpack(raw,cat,{...f,player:f.compare}):null;
     const requested=f.choice||(f.key==='short_approach'?'Deep middle':'');
     const j=raw.choices.findIndex(label=>norm(label)===norm(requested));
     if(j>=0&&data.total&&!data.opts.some(o=>o.j===j))data.opts.push({label:raw.choices[j],j,n:0,won:0});
-    current={f,source,data,cat,comp,films};selection=data.opts.find(o=>o.j===j)||null;filmIndex=0;viewMatches=false;matchPage=0;matchText='';render();
+    current={f,source,data,cat,comp,films,locators};selection=data.opts.find(o=>o.j===j)||null;filmIndex=0;viewMatches=false;matchPage=0;matchText='';render();
     titles(f,f.key==='short_approach'?['short_return_approach','short_come_in']:f.key.includes('drop')?['drop_reply_type','video_drop_reply','measured_drop_reply']:[]);
     document.title=questions[f.key][0]+' · Open Tennis Decisions';
   }catch(e){if(gen===generation)unsupported('The match data could not load. Refresh to try again.');}

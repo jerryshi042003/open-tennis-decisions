@@ -48,6 +48,7 @@ python src/rebound.py cache cache/derived
 python src/curated_cases.py
 python src/style_neighbors.py docs/data
 python src/video_labels.py cache --work cache/join
+python src/film_index.py cache/join/video-xref.csv.gz
 python src/video_geometry.py cache --work cache/join
 python src/broadcast_benchmark.py cache/broadcast --output docs/data
 python src/external_f3.py cache --output docs/data
@@ -97,3 +98,5 @@ python src/score_validation.py cache
 python src/passing_examples.py
 python src/release_bundle.py open-tennis-decisions-data.zip
 ```
+
+The [broadcast frame index](https://jerryshi042003.github.io/open-tennis-decisions/data/film-index.csv.gz) joins 1,469 position-book observations in 344 charted points across seven matches to unique source recordings. Match, point and shot are the join keys. Source video, annotated clip, absolute frame and frame rate preserve the original timing. Links open two seconds before the annotated contact.
