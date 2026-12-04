@@ -43,6 +43,7 @@ function position(keys,time) {
   const [a,b]=[keys[i-1],keys[i]];
   return lerp(a[1],b[1],ease(clamp((time-a[0])/(b[0]-a[0]))));
 }
+function bounceTime(s){return s.endHeight===0?1:s.endHeight<.3?.94:.78}
 export function ballAt(s,t) {
   const z=height(s.kind);
   const preferredLift=({lob:4.8,loop:2.5,slice:.75,drop:.48,serve:.30,volley:.60,overhead:.35}[s.kind]??1.15);
@@ -57,7 +58,7 @@ export function ballAt(s,t) {
   if(s.intercepted || s.endHeight===0) {
     return [...lerp(s.from,s.end,t),mix(z,s.endHeight,t)+4*lift*t*(1-t)];
   }
-  const bounce=s.endHeight<.3?.94:.78;
+  const bounce=bounceTime(s);
   if(t<=bounce) {
     const u=t/bounce;
     return [...lerp(s.from,s.to,u),z*(1-u)+4*lift*u*(1-u)];
@@ -73,7 +74,7 @@ function camera(w,h,high){
     const ww=(x-.5)*10.97, yy=(1-y)*23.77-eyeY,zz=z-eyeZ,depth=Math.max(.5,yy*fy+zz*fz);
     return [ww/depth,(-yy*fz+zz*fy)/depth];
   }
-  const frame=[[0,0],[1,0],[-.05,1.14],[1.05,1.14],[.5,.5,5.2],[.5,0,2.2]].map(p=>flat(...p));
+  const frame=[[0,0],[1,0],[-.05,1.14],[1.05,1.14],[.5,.5,5.2],[.5,-.04,2.85]].map(p=>flat(...p));
   const xx=frame.map(p=>p[0]),yy=frame.map(p=>p[1]);
   const left=Math.min(...xx),right=Math.max(...xx),bottom=Math.min(...yy),top=Math.max(...yy);
   const scale=.94*Math.min(w/(right-left),h/(top-bottom));
@@ -124,7 +125,7 @@ export function drawCourt(canvas,model,time,high=false,compact=false){
       else if(previous){path(trail,'#ddfc24',compact?1.2:2.4);trail.length=0;previous=false}
     }
     if(trail.length)path(trail,'#ddfc24',compact?1.2:2.4);
-    const bounce=s.endHeight===0?1:.78;
+    const bounce=bounceTime(s);
     if(!s.intercepted&&u>=bounce && (s.to[1]<.5)===far){
       const ring=Array.from({length:17},(_,i)=>[s.to[0]+.018*Math.cos(i*Math.PI/8),s.to[1]+.009*Math.sin(i*Math.PI/8)]);
       path(ring,'#ddfc24',1.3);
