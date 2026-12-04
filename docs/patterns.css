@@ -1,0 +1,16 @@
+main{max-width:740px;padding-bottom:48px}
+h1{margin-top:22px} h2{margin-top:30px}
+.back{display:inline-block;margin-top:20px}.plan{font-size:21px;line-height:1.45}
+.pattern-list{padding:0;list-style:none}.pattern-list li{border-bottom:1px solid var(--line)}
+.pattern-list a{display:block;text-decoration:none;padding:13px 2px;font-weight:560}
+.pattern-list a:hover,.pattern-list a:focus-visible{text-decoration:underline}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.controls label{flex:1 1 230px;margin:0}
+input,select,textarea{border:1px solid #818589;background:#fff;color:var(--ink);font:inherit;font-weight:400;border-radius:8px;width:100%;padding:10px;margin-top:4px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+input[type="search"]:focus:not(:focus-visible){outline:none}
+label{margin:14px 0}form{max-width:540px}.primary{margin:8px 0 0;padding:12px 18px}.quiet-action{display:inline-block;margin:12px 16px 0 0}
+.journal{border-top:1px solid var(--line);padding:10px 0}.journal p{margin:6px 0}.journal button{margin-right:16px}
+details{margin:16px 0}summary{cursor:pointer}.film{margin:12px 0}.film p{margin:3px 0}
+.inline-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+small{font-size:15px} [hidden]{display:none!important}

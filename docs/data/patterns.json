@@ -1,0 +1,881 @@
+{
+  "sources": {
+    "Canada": [
+      "Tennis Canada · Rally skills 1.2–1.7",
+      "https://assets.tenniscanada.com/production/PDFs/Three-Quarter-Court-Curriculum-March-2012_0.pdf#page=22"
+    ],
+    "Yellow": [
+      "USTA · Yellow-ball practice plans",
+      "https://www.usta.com/content/dam/usta/content-fragments/tennis-service-center/assets/pdfs/Net-Generation-Practice-Plan-Yellow.pdf"
+    ],
+    "Green": [
+      "USTA · Green-ball practice plans",
+      "https://www.usta.com/content/dam/usta/content-fragments/tennis-service-center/assets/pdfs/Net-Generation-Practice-Plan-Green.pdf"
+    ],
+    "Cayer": [
+      "Louis Cayer · Singles tactics",
+      "https://assets.tenniscanada.com/production/TPA/Resources/Singles-tactics-by-Louis-Cayer-2005.pdf"
+    ],
+    "RPT": [
+      "RPT Academy · Spanish drills 10 and 11",
+      "https://www.rpteurope.com/uploads/7/9/3/1/7931731/academy__pro_manual_2022.pdf#page=40"
+    ],
+    "Middle": [
+      "Craig O’Shannessy · Playing the middle",
+      "https://braingametennis.com/webinar-83-playing-the-middle-of-the-court/"
+    ],
+    "Plus": [
+      "Craig O’Shannessy · Serve +1",
+      "https://braingametennis.com/70-serves-are-returned-whats-your-serve-1-plan/"
+    ],
+    "FirstVolley": [
+      "Craig O’Shannessy · First volley targets",
+      "https://braingametennis.com/where-to-hit-your-1st-volley/"
+    ],
+    "Tracking": [
+      "Open Tennis Decisions · Short-ball approaches",
+      "./passing.html"
+    ],
+    "Film": [
+      "Open Tennis Decisions · Charted points and film",
+      "./study.html"
+    ],
+    "EDC": [
+      "USTA · Taking control of the court",
+      "https://www.usta.com/content/dam/usta/sections/new-england/documents/2022/jrtournaments/edcs/EDC_Green_Taking_Control_Of_the_Court.pdf#page=5"
+    ],
+    "LTA": [
+      "LTA · Doubles tactics and signals",
+      "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
+    ],
+    "Manual": [
+      "USTA · High school coach manual",
+      "https://www.usta.com/content/dam/usta/sections/new-england/documents/2023/coaches/HighSchoolCoachManualAbbreviated.pdf#page=12"
+    ],
+    "Australian": [
+      "Ben Zaiser · Australian formation",
+      "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--australian-formation-doubles.html"
+    ],
+    "Wardlaw": [
+      "Paul Wardlaw · Directionals, Drake Athletics",
+      "https://godrakebulldogs.com/news/2013/2/27/206538477.aspx?path=dr"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "two-cross",
+      "name": "2/1 · Two cross, one line",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": false,
+      "cue": "You want to groove the change of direction with a partner.",
+      "sequence": "You hit crosscourt twice, then down the line. Your partner plays every ball crosscourt. Keep the rally going from the new diagonal.",
+      "check": "In a point, change on a ball you can set up for. The third ball can still be too deep.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=wQBlMkVI8F8&t=6572s",
+          "label": "Nadal–Thiem · 1:49:32",
+          "note": "Nadal is in pink at the near end. Follow his three forehands and the two intervening replies. His third changes up the line. AO 2020, chart point 148, shots 6–10."
+        }
+      ]
+    },
+    {
+      "id": "one-cross",
+      "name": "1/1 · One cross, one line",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": true,
+      "cue": "You want to change direction more often.",
+      "sequence": "Alternate one crosscourt and one down the line on your own contacts. Your partner always plays crosscourt. Swap roles.",
+      "check": "Here 1/1 counts your shots. Both players still hit between changes.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=wQBlMkVI8F8&t=3603s",
+          "label": "Nadal–Thiem · 1:00:03",
+          "note": "Nadal is at the far end. Follow his crosscourt ball, Thiem’s diagonal reply and Nadal’s change up the line. AO 2020, chart point 80, shots 4–6."
+        }
+      ]
+    },
+    {
+      "id": "three-cross",
+      "name": "3/1 · Three cross, one line",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": true,
+      "cue": "You want patience before the change.",
+      "sequence": "Hold the diagonal for three of your shots. Send your fourth down the line. Your partner keeps returning crosscourt.",
+      "check": "Count your own contacts aloud. In live points let a short reply override the count.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=AGW3o-7Hx50&t=14273s",
+          "label": "Thiem–Djokovic · 3:57:53",
+          "note": "Thiem, near end in purple, trades backhands in an extended diagonal rally. Watch three consecutive Thiem crosscourt backhands and his next backhand up the line. AO 2020 final, fifth set 3–4, first point, shots 8–14. The exchange was already under way."
+        }
+      ]
+    },
+    {
+      "id": "middle-groove",
+      "name": "Rally down the middle",
+      "group": "Rally drills",
+      "source": null,
+      "adapted": true,
+      "cue": "You are warming up and want a repeatable contact.",
+      "sequence": "Stand near the center marks. Rally through a central lane at a pace both can repeat. Trade forehands and backhands.",
+      "check": "Count consecutive balls in the lane. The drill gives you no evidence that either player intended to defend.",
+      "editorial": true
+    },
+    {
+      "id": "figure-eight",
+      "name": "Figure eight · Butterfly",
+      "group": "Rally drills",
+      "source": "Yellow",
+      "adapted": true,
+      "cue": "Two players want to cover both corners without random feeds.",
+      "sequence": "One plays every ball crosscourt. The other plays every ball down the line. Switch roles after a rally.",
+      "check": "Both players move. Unlike 1/1, neither player alternates their own shot direction."
+    },
+    {
+      "id": "slice-eight",
+      "name": "Slice figure eight",
+      "group": "Rally drills",
+      "source": "Yellow",
+      "adapted": false,
+      "cue": "You want to steer low slices while moving.",
+      "sequence": "Start inside the service boxes. One slices crosscourt and one slices down the line. Trade roles and move farther back.",
+      "check": "A ball that floats above the target height tells you the slice opened up."
+    },
+    {
+      "id": "fh-diagonal",
+      "name": "Forehand diagonal",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": false,
+      "cue": "You can rally forehand to forehand from opposite corners.",
+      "sequence": "Trade deep crosscourt forehands. Recover between contacts. Switch ends or adjust the feed for opposite-handed partners.",
+      "check": "Aim to keep the other player outside a marker and behind the baseline."
+    },
+    {
+      "id": "bh-diagonal",
+      "name": "Backhand diagonal",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": false,
+      "cue": "You want to hold a backhand exchange without giving up a short ball.",
+      "sequence": "Rally backhand to backhand on one diagonal with a same-handed partner. Recover after each contact.",
+      "check": "Count how many reach the chosen depth before changing direction."
+    },
+    {
+      "id": "corner-middle",
+      "name": "One to the middle, one to the corners",
+      "group": "Rally drills",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "A feeder or two partners can keep sending the ball to the middle.",
+      "sequence": "The feeder targets your middle. From there you move the ball alternately to the two corners. Swap jobs.",
+      "check": "The feeder stays cooperative. Open the point once you recognize the shorter ball."
+    },
+    {
+      "id": "inside-alternate",
+      "name": "Inside-out, inside-in forehands",
+      "group": "Rally drills",
+      "source": "Canada",
+      "adapted": false,
+      "cue": "You want two targets from your backhand corner.",
+      "sequence": "Run around the feed. Alternate a forehand across the court and a forehand along the line from the same corner.",
+      "check": "Keep the preparation similar enough that the feeder must watch the ball."
+    },
+    {
+      "id": "spanish-drive",
+      "name": "Spanish three-ball drive-volley drill",
+      "group": "Rally drills",
+      "source": "RPT",
+      "adapted": false,
+      "cue": "A feeder can supply a deep backhand, a short forehand and a floater.",
+      "sequence": "Hit the backhand crosscourt, take the short forehand down the line, then swing at the next forehand before it bounces and send it crosscourt.",
+      "check": "A feed that bounces before contact changes the third shot to a groundstroke."
+    },
+    {
+      "id": "spanish-angle",
+      "name": "Two deep diagonals, then a short angle",
+      "group": "Rally drills",
+      "source": "RPT",
+      "adapted": false,
+      "cue": "The coach can feed alternate wings followed by a shorter forehand.",
+      "sequence": "Hit a deep forehand crosscourt, a deep backhand crosscourt, then take the short forehand crosscourt.",
+      "check": "All three cross the court. The shorter third target changes the pattern."
+    },
+    {
+      "id": "angle-line-feed",
+      "name": "Angle, then line off the same feed",
+      "group": "Rally drills",
+      "source": "EDC",
+      "adapted": false,
+      "cue": "You want to rehearse two different passing lanes.",
+      "sequence": "Have a partner feed twice to the same wide spot. Angle the first ball into the opposite service box. Drive the second down the line.",
+      "check": "These are two feeds. A live two-shot pass also requires a volley between your shots."
+    },
+    {
+      "id": "middle-open",
+      "name": "Two through the middle, then open the court",
+      "group": "Constructing a point",
+      "source": "Middle",
+      "adapted": false,
+      "cue": "Both players are balanced and the side targets are small.",
+      "sequence": "Take two balls through the middle. Look for a shorter or slower reply you can move wide.",
+      "check": "Depth and the next reply give the middle ball a job."
+    },
+    {
+      "id": "reset-middle",
+      "name": "Deep middle reset",
+      "group": "Constructing a point",
+      "source": "Middle",
+      "adapted": true,
+      "cue": "You have been pulled wide and need time to recover.",
+      "sequence": "Send the ball high enough to travel deep through the center. Recover while it travels. Re-enter the rally on balance.",
+      "check": "The defining cue is your stretched starting position. Two central landings alone cannot establish it."
+    },
+    {
+      "id": "cross-switch",
+      "name": "Hold cross until the short ball, then line",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "Your opponent keeps answering on the diagonal.",
+      "sequence": "Pin the exchange crosscourt. Step into the first manageable shorter ball and change down the line.",
+      "check": "Release on ball quality. There is no preset count."
+    },
+    {
+      "id": "angle-line",
+      "name": "Short crosscourt angle, then line",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "Your opponent is deep and you can reach the ball inside the court.",
+      "sequence": "Pull them wide with a short angle. If their reply comes back across and leaves the line open, send the next ball there.",
+      "check": "Watch whether they recover early enough to cover the line."
+    },
+    {
+      "id": "behind",
+      "name": "Wide ball, then behind the runner",
+      "group": "Constructing a point",
+      "source": "Plus",
+      "adapted": true,
+      "cue": "Your wide shot has pulled them outside the court and they sprint back.",
+      "sequence": "Show the open corner. On the next playable ball, hit back into the space they just left.",
+      "check": "Read their first recovery steps before choosing."
+    },
+    {
+      "id": "corner-corner",
+      "name": "Open court to open court",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "You receive a ball near center while the opponent is still wide.",
+      "sequence": "Hit into the vacant side. Recover inside the court and attack the other side only if it opens again.",
+      "check": "Do not force the second change if their reply pushes you back."
+    },
+    {
+      "id": "fh-pin",
+      "name": "Inside-out forehand to pin the backhand",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "You have time to run around a backhand against a same-handed opponent.",
+      "sequence": "Play the forehand diagonally to their backhand. Recover enough to repeat on a suitable reply.",
+      "check": "Track whether your sideline is exposed by the run-around."
+    },
+    {
+      "id": "fh-release",
+      "name": "Inside-out forehand, then inside-in",
+      "group": "Constructing a point",
+      "source": "Canada",
+      "adapted": true,
+      "cue": "Your opponent has started leaning toward the diagonal from your backhand corner.",
+      "sequence": "Send an inside-out forehand. On the next ball you can run around, change along the line.",
+      "check": "Your two forehands start from the same side. A forehand from the other corner is a different pattern."
+    },
+    {
+      "id": "loop-drive",
+      "name": "High loop, then step in and drive",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "A high deep ball makes the opponent contact behind the baseline.",
+      "sequence": "Send the loop deep. Move up if the reply sits up. Take the next ball earlier and drive through it.",
+      "check": "The second ball is earned by the reply. Height by itself does not establish spin rate."
+    },
+    {
+      "id": "high-backhand",
+      "name": "High to the backhand, attack the shorter reply",
+      "group": "Constructing a point",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "A high backhand contact has been producing short replies.",
+      "sequence": "Send a high ball to that wing. Step in only when the reply lands short enough to attack.",
+      "check": "If the opponent takes it early and deep, reset the rally."
+    },
+    {
+      "id": "low-high",
+      "name": "Low slice, then lift the next ball",
+      "group": "Constructing a point",
+      "source": null,
+      "adapted": true,
+      "cue": "The opponent is settled at one contact height.",
+      "sequence": "Send a low slice toward a wing. On a playable next ball, send a higher bouncing drive to change their contact height.",
+      "check": "Observe both bounce heights before crediting the sequence.",
+      "editorial": true
+    },
+    {
+      "id": "serve-wide-open",
+      "name": "Wide serve, then attack the open court",
+      "group": "Serve and return",
+      "source": "Plus",
+      "adapted": false,
+      "cue": "Your serve pulls the returner outside the singles court and the return sits up.",
+      "sequence": "Serve wide. Recover for the return. Drive your first groundstroke toward the space the returner left.",
+      "check": "A deep return can take away the attack.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=zTg33E-0SAc&t=2199s",
+          "label": "Sinner–Cobolli practice · 36:39",
+          "note": "Two overlapping source cuts show Sinner serving wide, Cobolli returning from outside the court, then Sinner stepping in to hit a forehand to the other side. Serve spin is unconfirmed."
+        }
+      ]
+    },
+    {
+      "id": "serve-behind",
+      "name": "Wide serve, then play behind",
+      "group": "Serve and return",
+      "source": "Plus",
+      "adapted": false,
+      "cue": "The returner sprints back toward center after reaching wide.",
+      "sequence": "Serve wide, watch their first recovery step, then hit your next groundstroke back toward the serve side.",
+      "check": "Serve direction is the same as wide-then-open. The plus-one target distinguishes them."
+    },
+    {
+      "id": "serve-t",
+      "name": "T serve, then attack a corner",
+      "group": "Serve and return",
+      "source": "Plus",
+      "adapted": true,
+      "cue": "The receiver can create sharp angles against your wide serve.",
+      "sequence": "Serve near the T. If the reply is playable through center, move around it and attack the less protected corner.",
+      "check": "Record which corner you chose and whether the return gave you time."
+    },
+    {
+      "id": "serve-body",
+      "name": "Body serve, then take the short reply",
+      "group": "Serve and return",
+      "source": "Plus",
+      "adapted": true,
+      "cue": "A receiver crowds the baseline or makes a big backswing.",
+      "sequence": "Serve into the receiver’s space. Step in if the return jams them and lands short. Drive away from their recovery.",
+      "check": "A serve down the middle of the box can miss the body of a receiver standing wide."
+    },
+    {
+      "id": "serve-fh",
+      "name": "Serve, then find a forehand",
+      "group": "Serve and return",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "You can anticipate a return toward the middle.",
+      "sequence": "Recover from the serve to leave room for a forehand. Play the first reachable return with that wing.",
+      "check": "The plus-one is your next contact after the return. An ace supplies no plus-one."
+    },
+    {
+      "id": "serve-volley",
+      "name": "Serve and volley",
+      "group": "Serve and return",
+      "source": "Green",
+      "adapted": false,
+      "cue": "You intend to meet the return moving forward.",
+      "sequence": "Follow the serve in immediately, split as the returner strikes, then take the return before it bounces if reachable.",
+      "check": "A serve followed by a groundstroke approach is a delayed approach. An unreturned serve supplies no first-volley footage.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=5qu8Af7fZ0E&t=5333s",
+          "label": "Tsitsipas–Medvedev · 1:28:53",
+          "note": "Tsitsipas in yellow follows his serve straight in and reaches left for his first volley. AO 2021, chart point 160, shot 3."
+        }
+      ]
+    },
+    {
+      "id": "serve-delay",
+      "name": "Serve, play a groundstroke, then come in",
+      "group": "Serve and return",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "You stay back for the return and get an attackable bounce.",
+      "sequence": "Serve, let the return bounce, hit your approach and close for the next reply.",
+      "check": "Check the bounce on your second contact to distinguish this from serve-and-volley."
+    },
+    {
+      "id": "return-center",
+      "name": "Deep middle return, then recover",
+      "group": "Serve and return",
+      "source": "Middle",
+      "adapted": false,
+      "cue": "A first serve stretches you or leaves little preparation time.",
+      "sequence": "Return deep through the center. Recover for the server’s first groundstroke.",
+      "check": "Practice with the server playing the next ball so you must recover."
+    },
+    {
+      "id": "return-wide-cross",
+      "name": "Wide serve, crosscourt return",
+      "group": "Serve and return",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "The serve has pushed you outside your starting lane.",
+      "sequence": "Return across the court. Recover toward a position that covers the server’s next angle.",
+      "check": "Mark the serve placement and your return direction separately."
+    },
+    {
+      "id": "return-run",
+      "name": "Run-around forehand return",
+      "group": "Serve and return",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "You read a slower serve toward your backhand early enough.",
+      "sequence": "Move around the ball, return with the forehand, then recover from the space you opened.",
+      "check": "Call which serve gave you enough time."
+    },
+    {
+      "id": "chip-charge",
+      "name": "Chip and charge",
+      "group": "Serve and return",
+      "source": "Green",
+      "adapted": false,
+      "cue": "You can step forward onto the return and keep it low.",
+      "sequence": "Chip the return and follow it toward net. Split for the server’s reply and play the first volley if it comes.",
+      "check": "A chipped return followed by staying back is only a chip return."
+    },
+    {
+      "id": "drive-charge",
+      "name": "Drive and charge",
+      "group": "Serve and return",
+      "source": "Green",
+      "adapted": false,
+      "cue": "A short second serve gives you time to hit through it.",
+      "sequence": "Drive the return and move in behind it. Split as the server hits and cover the pass.",
+      "check": "Watch that the forward move starts with the return."
+    },
+    {
+      "id": "return-dip",
+      "name": "Return at the incoming server’s feet",
+      "group": "Serve and return",
+      "source": null,
+      "adapted": true,
+      "cue": "The server is following the serve toward net.",
+      "sequence": "Get the return down in front of the advancing player. Move up on a lifted first volley and look for the pass.",
+      "check": "A low return can create the next shot even when it does not pass outright.",
+      "editorial": true
+    },
+    {
+      "id": "deep-middle",
+      "name": "Short ball, approach deep middle",
+      "group": "Approach and net",
+      "source": "Tracking",
+      "adapted": false,
+      "cue": "The ball lands short and you can get forward through contact.",
+      "sequence": "Send the approach deep through center. Follow it in and split for the pass or lob.",
+      "check": "Watch where the passer contacts the ball. A ball through center can still be short.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=O2mLrGQ6tto&t=3088s",
+          "label": "Ons Jabeur · 51:28",
+          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8k5BV5yZYK0&t=537s",
+          "label": "Elina Svitolina · 8:57",
+          "note": "Svitolina follows her backhand deep middle after a short reply. Gauff answers with a backhand and wins the point when Svitolina misses a volley wide."
+        }
+      ]
+    },
+    {
+      "id": "approach-bh",
+      "name": "Short ball, approach to the backhand side",
+      "group": "Approach and net",
+      "source": "Tracking",
+      "adapted": false,
+      "cue": "You have an attackable bounce and want the defender replying from the backhand side.",
+      "sequence": "Approach toward that side and move forward. Read their actual wing on the reply.",
+      "check": "An inside-out forehand reply is possible even when the ball lands on their backhand side.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=2472s",
+          "label": "Roger Federer · 41:12",
+          "note": "Federer takes the short return toward Djokovic’s backhand side and follows it in. The approach averaged 79 km/h through the bounce."
+        }
+      ]
+    },
+    {
+      "id": "approach-fh",
+      "name": "Short ball, approach to the forehand side",
+      "group": "Approach and net",
+      "source": "Tracking",
+      "adapted": false,
+      "cue": "The forehand-side space is open as you step up.",
+      "sequence": "Attack that lane, follow the ball and split for the reply.",
+      "check": "Record target separately from which wing the opponent actually uses.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=MG-RjlqyaJI&t=1925s",
+          "label": "Novak Djokovic · 32:05",
+          "note": "Djokovic follows a short ball toward Medvedev’s forehand side. The approach averaged 102 km/h through the bounce."
+        }
+      ]
+    },
+    {
+      "id": "approach-line",
+      "name": "Approach down the line, cover the line",
+      "group": "Approach and net",
+      "source": "Yellow",
+      "adapted": true,
+      "cue": "You are moving forward near a sideline.",
+      "sequence": "Send the approach straight ahead and close toward that side. Read the passing angle from the opponent’s contact.",
+      "check": "Practice with the passer free to go cross or lob."
+    },
+    {
+      "id": "slice-approach",
+      "name": "Slice approach and close",
+      "group": "Approach and net",
+      "source": "Yellow",
+      "adapted": false,
+      "cue": "The incoming ball is low enough to approach with a slice.",
+      "sequence": "Send the slice deep and move forward behind it. Split before trying to volley.",
+      "check": "A baseline slice with no forward transition fails this definition.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=MG-RjlqyaJI&t=2936s",
+          "label": "Djokovic–Medvedev · 48:56",
+          "note": "Djokovic moves forward to a low ball, slices it with his forehand and follows it inside the service line. AO 2021 final, chart point 55, shot 4. This is the forehand version."
+        }
+      ]
+    },
+    {
+      "id": "air-approach",
+      "name": "Swinging volley approach",
+      "group": "Approach and net",
+      "source": "RPT",
+      "adapted": true,
+      "cue": "A floater arrives while you are moving in from midcourt.",
+      "sequence": "Move in, take the ball before its bounce with a groundstroke-like swing, then continue to net.",
+      "check": "Look for the incoming flight, the swing and the forward transition. A punch volley after arriving at net is a different shot.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=FY1DeATclio&t=2240s",
+          "label": "Muguruza–Kenin · 37:20",
+          "note": "Muguruza, near end in pink, moves inside the baseline, swings at the high forehand before it bounces and continues toward net. AO 2020 final, chart point 43, shot 5 at 37:23."
+        }
+      ]
+    },
+    {
+      "id": "first-behind",
+      "name": "First volley behind, then close",
+      "group": "Approach and net",
+      "source": "FirstVolley",
+      "adapted": false,
+      "cue": "You meet the pass near the service line while the defender is recovering.",
+      "sequence": "Send the first volley back behind the moving defender. Close for their next pass.",
+      "check": "From farther back, depth matters more than cutting a sharp angle."
+    },
+    {
+      "id": "volley-open",
+      "name": "Close, then angle the high volley away",
+      "group": "Approach and net",
+      "source": "FirstVolley",
+      "adapted": false,
+      "cue": "You have reached a position inside the service line and the ball is above net height.",
+      "sequence": "Move through the space you have earned and angle the volley into the vacant side.",
+      "check": "A low first volley from farther away offers a different target."
+    },
+    {
+      "id": "overhead",
+      "name": "Approach, cover the lob, finish overhead",
+      "group": "Approach and net",
+      "source": "Tracking",
+      "adapted": false,
+      "cue": "You follow a strong approach and the defender lifts the ball.",
+      "sequence": "Approach, split and turn for the lob. If you can get behind it, play the overhead.",
+      "check": "Trace the approach, the opponent’s lob and your overhead in one point.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=O2mLrGQ6tto&t=3088s",
+          "label": "Ons Jabeur · 51:28",
+          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead."
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "name": "Short bounce, take it on the rise and close",
+      "group": "Approach and net",
+      "source": "Yellow",
+      "adapted": false,
+      "cue": "A short ball lands in front of you as you move inside the baseline.",
+      "sequence": "Let it bounce, drive it before it reaches its peak and continue toward net.",
+      "check": "Look for daylight between bounce and rising contact."
+    },
+    {
+      "id": "half-volley",
+      "name": "Pick up the half-volley and keep coming",
+      "group": "Approach and net",
+      "source": null,
+      "adapted": true,
+      "cue": "A pass lands at your feet during the transition.",
+      "sequence": "Meet the ball just after the bounce with a compact pickup. Regain balance for the next volley.",
+      "check": "This ball bounces. A low volley struck before the bounce is different.",
+      "editorial": true
+    },
+    {
+      "id": "deep-drop",
+      "name": "Push deep, then drop short",
+      "group": "Drops, passes and lobs",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "The opponent is well behind the baseline after a deep ball.",
+      "sequence": "Push them back. On a shorter reply, show a drive and drop the ball short.",
+      "check": "Read the opponent’s depth again before committing."
+    },
+    {
+      "id": "drop-lob",
+      "name": "Drop shot, then lob",
+      "group": "Drops, passes and lobs",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "The opponent reaches your drop and stays close to the net.",
+      "sequence": "Draw them in with the drop. If they close and leave space behind, lift the next ball over them.",
+      "check": "If the drop wins outright, the two-shot combination did not complete."
+    },
+    {
+      "id": "drop-pass",
+      "name": "Drop shot, then pass",
+      "group": "Drops, passes and lobs",
+      "source": "Cayer",
+      "adapted": false,
+      "cue": "The opponent runs in and leaves a side open after retrieving your drop.",
+      "sequence": "Play the drop. Move into position for their reply and send the next ball past the side they leave.",
+      "check": "Log the second shot only if the opponent actually retrieves the drop."
+    },
+    {
+      "id": "drop-cross",
+      "name": "Reach a drop, reply crosscourt",
+      "group": "Drops, passes and lobs",
+      "source": "Film",
+      "adapted": false,
+      "cue": "You reach the opponent’s drop with the crosscourt angle available.",
+      "sequence": "Sprint in, get under the ball and send it diagonally across the net. Cover the opponent’s reply.",
+      "check": "This starts with their drop. Your own crosscourt drop shot is a separate decision.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=FY1DeATclio&t=3969s",
+          "label": "Garbine Muguruza · 1:06:09",
+          "note": "Kenin drops a backhand. Muguruza sprints forward and slices a forehand crosscourt. Kenin reaches it and the point continues."
+        }
+      ]
+    },
+    {
+      "id": "drop-line",
+      "name": "Reach a drop, reply down the line",
+      "group": "Drops, passes and lobs",
+      "source": "Film",
+      "adapted": false,
+      "cue": "You reach a drop near the sideline and have a lane ahead.",
+      "sequence": "Send the pickup up the same sideline. Recover for the next pass or touch shot.",
+      "check": "Watch the hitter’s contact side and the ball’s destination.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=577s",
+          "label": "Novak Djokovic · 9:37",
+          "note": "Djokovic reaches Federer’s drop and slices the forehand back down the line. Federer wins with the next backhand."
+        }
+      ]
+    },
+    {
+      "id": "redrop",
+      "name": "Drop the drop",
+      "group": "Drops, passes and lobs",
+      "source": "Green",
+      "adapted": true,
+      "cue": "You reach a drop early and the opponent is hanging back.",
+      "sequence": "Play a second drop short across the net. Hold a position that covers a possible pickup.",
+      "check": "A deep angled pickup is a different response."
+    },
+    {
+      "id": "dip-pass",
+      "name": "Two-shot pass · Dip, then pass",
+      "group": "Drops, passes and lobs",
+      "source": "EDC",
+      "adapted": true,
+      "cue": "The net player covers a direct winner but has to volley up from low down.",
+      "sequence": "Dip the first ball to their feet. Step forward if the volley floats, then hit through the newly open lane.",
+      "check": "Both attempts must be in the same point, with the opponent’s volley between them."
+    },
+    {
+      "id": "pass-line",
+      "name": "Approach against you, pass down the line",
+      "group": "Drops, passes and lobs",
+      "source": "EDC",
+      "adapted": false,
+      "cue": "The opponent moves across too far and exposes the line.",
+      "sequence": "Reach the approach and pass along your sideline. Recover in case they intercept.",
+      "check": "Name the lane from your contact position."
+    },
+    {
+      "id": "pass-cross",
+      "name": "Approach against you, angle the pass crosscourt",
+      "group": "Drops, passes and lobs",
+      "source": "EDC",
+      "adapted": false,
+      "cue": "The approach leaves you room to dip a ball across the net player.",
+      "sequence": "Get outside the ball and play a short diagonal past the opponent. Cover a possible reflex volley.",
+      "check": "A crosscourt ball straight onto the waiting volleyer is a direction match only."
+    },
+    {
+      "id": "lob-follow",
+      "name": "Lob over the net player and follow it in",
+      "group": "Drops, passes and lobs",
+      "source": "Film",
+      "adapted": false,
+      "cue": "The net player crowds the net and leaves space behind.",
+      "sequence": "Lift the ball beyond them. Move in while they turn to chase, then cover their reply.",
+      "check": "Check the forward follow. A defensive lob from a scramble has a different recovery.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=5999s",
+          "label": "Novak Djokovic · 1:39:59",
+          "note": "Djokovic lobs over Federer and follows the ball in. It lands 29 cm from center, 1.19 m inside the baseline. Federer tries a tweener and nets it."
+        }
+      ]
+    },
+    {
+      "id": "defensive-lob",
+      "name": "Defensive lob and recover",
+      "group": "Drops, passes and lobs",
+      "source": null,
+      "adapted": true,
+      "cue": "You are stretched off court and the opponent controls the net.",
+      "sequence": "Lift a high lob to buy time. Recover toward the court while it travels and prepare for an overhead if short.",
+      "check": "The immediate purpose is time. A lob need not win outright to do that job.",
+      "editorial": true
+    },
+    {
+      "id": "poach",
+      "name": "Serve and planned poach",
+      "group": "Doubles plays",
+      "source": "LTA",
+      "adapted": false,
+      "cue": "Your team can call the serve and the net player’s move before the point.",
+      "sequence": "Agree on a serve target. The net player crosses to intercept the return. The server covers the vacated side.",
+      "check": "A planned cross still has to account for a return down the line."
+    },
+    {
+      "id": "fake",
+      "name": "Fake poach, then stay",
+      "group": "Doubles plays",
+      "source": "Green",
+      "adapted": false,
+      "cue": "The receiver has seen the net player cross before.",
+      "sequence": "Show the first move across and recover to guard the line. The server holds their side.",
+      "check": "Practice against a receiver free to choose either lane."
+    },
+    {
+      "id": "i-formation",
+      "name": "I formation, then split coverage",
+      "group": "Doubles plays",
+      "source": "Manual",
+      "adapted": false,
+      "cue": "Your team wants to disguise which return lane the net player will cover.",
+      "sequence": "Net player starts crouched near the center service line. Signal the side each player will cover, serve, then separate.",
+      "check": "The starting formation alone does not show which way the partner moves."
+    },
+    {
+      "id": "australian",
+      "name": "Australian formation, cover the line",
+      "group": "Doubles plays",
+      "source": "Australian",
+      "adapted": false,
+      "cue": "The receiver is comfortable driving returns crosscourt.",
+      "sequence": "Both serving players start on the same side. The net player guards the diagonal and the server moves to cover the line.",
+      "check": "Decide coverage together before the serve."
+    },
+    {
+      "id": "lob-return",
+      "name": "Lob return, then take the net",
+      "group": "Doubles plays",
+      "source": "Green",
+      "adapted": false,
+      "cue": "The serving team’s net player closes hard and you can lift the return beyond them.",
+      "sequence": "Lob the return over the net player. If it is deep, move up together. If short, prepare to defend.",
+      "check": "Track depth before counting the takeover."
+    },
+    {
+      "id": "return-poach",
+      "name": "Return and partner poach",
+      "group": "Doubles plays",
+      "source": "Green",
+      "adapted": false,
+      "cue": "A strong second-serve return can force the server to lift the next ball.",
+      "sequence": "Return low. The returner’s partner reads the server’s reply and crosses to intercept.",
+      "check": "Identify whose partner crosses. This poach happens one stroke later than a serve poach."
+    },
+    {
+      "id": "x-drill",
+      "name": "X drill · Deep cross, short angle",
+      "group": "Rally drills",
+      "source": "Green",
+      "adapted": false,
+      "cue": "Use a feeder when you want forward and backward movement on both wings.",
+      "sequence": "Recover from a deep feed with a high diagonal. Move forward on a short feed to the opposite wing and play a short angle. Repeat on the other diagonal.",
+      "check": "The X is your movement around the court. In the butterfly, the two players’ ball paths draw the figure."
+    },
+    {
+      "id": "directionals",
+      "name": "Wardlaw directionals · Outside ball, inside ball",
+      "group": "Constructing a point",
+      "source": "Wardlaw",
+      "adapted": false,
+      "cue": "Read whether the incoming ball crosses your body before you decide to redirect.",
+      "sequence": "Keep the outside diagonal going. When a ball comes to your hitting side without crossing your body, look for the natural change of direction.",
+      "check": "In practice, call “inside” or “outside” on the feed. This gives you a reason to change beyond counting to three."
+    },
+    {
+      "id": "drop-own-cross",
+      "name": "Hit a crosscourt drop, cover the reply",
+      "group": "Drops, passes and lobs",
+      "source": "Cayer",
+      "adapted": true,
+      "cue": "You are inside the court and the defender is deep or shifted toward the line.",
+      "sequence": "Play your own drop diagonally. Move forward enough to cover their short pickup while keeping the lob in view.",
+      "check": "The first drop is yours. A crosscourt response to someone else’s drop belongs on the pickup card."
+    },
+    {
+      "id": "drop-own-line",
+      "name": "Hit a drop down the line, look for the pass",
+      "group": "Drops, passes and lobs",
+      "source": "Film",
+      "adapted": false,
+      "cue": "The defender is deep and the straight lane is open.",
+      "sequence": "Drop into the short court along your sideline. Read where the defender can reach it and prepare to pass on the next ball.",
+      "check": "Follow the first bounce and the defender’s run before choosing your next target.",
+      "film": [
+        {
+          "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=577s",
+          "label": "Federer–Djokovic · 9:37",
+          "note": "Federer drops his backhand down the line. Djokovic runs in and sends it back along the line. Federer wins with the next backhand."
+        }
+      ]
+    },
+    {
+      "id": "counter-angle",
+      "name": "Answer a short angle with a sharper angle",
+      "group": "Constructing a point",
+      "source": "Green",
+      "adapted": true,
+      "cue": "The incoming angle pulls you forward and outside the singles sideline.",
+      "sequence": "Get around the outside of the ball and send a short diagonal back. Recover for the opponent’s next angle.",
+      "check": "Try a wide, shallow target area so a deep crosscourt drive cannot score."
+    }
+  ]
+}

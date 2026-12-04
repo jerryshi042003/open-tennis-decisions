@@ -100,3 +100,11 @@ python src/release_bundle.py open-tennis-decisions-data.zip
 ```
 
 The [broadcast frame index](https://jerryshi042003.github.io/open-tennis-decisions/data/film-index.csv.gz) joins 1,469 position-book observations in 344 charted points across seven matches to unique source recordings. Match, point and shot are the join keys. Source video, annotated clip, absolute frame and frame rate preserve the original timing. Links open two seconds before the annotated contact.
+
+## Shot patterns
+
+[Browse and log shot patterns](https://jerryshi042003.github.io/open-tennis-decisions/patterns.html). The [catalogue](docs/data/patterns.json) contains 70 definitions across six situations, with 14 distinct film timestamps on 15 cards. Each card identifies the incoming situation, the ordered actions and what to look for. Nineteen are adaptations of a related coaching principle. Five are original practice variations. Film links open on the publisher’s site. Personal entries and custom patterns stay in the browser that recorded them. The player can download their history from My patterns.
+
+Run `python3 src/pattern_counts.py` to rebuild the [direction counts](docs/data/pattern-counts.json) from the distributed position book. In the 2/1 definition the same player hits twice crosscourt and gets two crosscourt replies. The next tracked groundstroke supplies the denominator, including misses. In 308 eligible windows the hitter went down the line 75 times, across 53 matches. Multiple windows can occur in a point and a longer run can contain a shorter run. Counts describe observed directions and cannot establish a memorized plan. The source tracking and charting restrictions above apply.
+
+The full-sequence film check covered Nadal–Thiem (chart points 80 and 148), Thiem–Djokovic (point 289, fifth set 3–4, opening point), Tsitsipas–Medvedev (point 160), Muguruza–Kenin (point 43) and Djokovic–Medvedev (point 55). For the swinging volley the audit checked the floating reply, pre-bounce swing and forward movement. For the slice approach it checked both the slice and the advance after contact. Match timestamps on other cards also draw on the existing project's reviewed film catalogue. Counts are available for the three ratio patterns. Video-free definitions can still be practiced and logged.

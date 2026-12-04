@@ -1,0 +1,197 @@
+{
+  "one-cross": {
+    "directions": {
+      "Crosscourt": 1319,
+      "Down the line": 1069,
+      "Middle": 961,
+      "Missed": 545,
+      "No in-court landing recorded": 14
+    },
+    "total": 3908,
+    "matches": 153,
+    "lineMatches": 143,
+    "examples": [
+      {
+        "match": "20200121-M-Australian_Open-R128-Ernests_Gulbis-Felix_Auger_Aliassime",
+        "point": 95,
+        "start": 4,
+        "end": 6,
+        "hitter": "Ernests Gulbis"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Taylor_Fritz-Tallon_Griekspoor",
+        "point": 37,
+        "start": 4,
+        "end": 6,
+        "hitter": "Taylor Fritz"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Pedro_Martinez-Dominik_Koepfer",
+        "point": 36,
+        "start": 3,
+        "end": 5,
+        "hitter": "Dominik Koepfer"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Casper_Ruud-Egor_Gerasimov",
+        "point": 42,
+        "start": 4,
+        "end": 6,
+        "hitter": "Casper Ruud"
+      },
+      {
+        "match": "20200120-M-Australian_Open-R128-Denis_Shapovalov-Marton_Fucsovics",
+        "point": 75,
+        "start": 4,
+        "end": 6,
+        "hitter": "Denis Shapovalov"
+      },
+      {
+        "match": "20200120-M-Australian_Open-R128-Roger_Federer-Steve_Johnson",
+        "point": 131,
+        "start": 3,
+        "end": 5,
+        "hitter": "Steve Johnson"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Marc_Polmans-Mikhail_Kukushkin",
+        "point": 3,
+        "start": 3,
+        "end": 5,
+        "hitter": "Marc Polmans"
+      },
+      {
+        "match": "20200122-M-Australian_Open-R64-Tennys_Sandgren-Matteo_Berrettini",
+        "point": 230,
+        "start": 16,
+        "end": 18,
+        "hitter": "Matteo Berrettini"
+      }
+    ]
+  },
+  "two-cross": {
+    "directions": {
+      "Crosscourt": 116,
+      "Middle": 82,
+      "Down the line": 75,
+      "Missed": 34,
+      "No in-court landing recorded": 1
+    },
+    "total": 308,
+    "matches": 92,
+    "lineMatches": 53,
+    "examples": [
+      {
+        "match": "20200121-M-Australian_Open-R128-Pedro_Martinez-Dominik_Koepfer",
+        "point": 126,
+        "start": 3,
+        "end": 7,
+        "hitter": "Dominik Koepfer"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Casper_Ruud-Egor_Gerasimov",
+        "point": 46,
+        "start": 4,
+        "end": 8,
+        "hitter": "Egor Gerasimov"
+      },
+      {
+        "match": "20200121-M-Australian_Open-R128-Marc_Polmans-Mikhail_Kukushkin",
+        "point": 247,
+        "start": 7,
+        "end": 11,
+        "hitter": "Marc Polmans"
+      },
+      {
+        "match": "20200122-M-Australian_Open-R64-Jannik_Sinner-Marton_Fucsovics",
+        "point": 20,
+        "start": 6,
+        "end": 10,
+        "hitter": "Marton Fucsovics"
+      },
+      {
+        "match": "20200122-M-Australian_Open-R64-Diego_Schwartzman-Alejandro_Davidovich_Fokina",
+        "point": 38,
+        "start": 3,
+        "end": 7,
+        "hitter": "Alejandro Davidovich Fokina"
+      },
+      {
+        "match": "20200125-M-Australian_Open-R32-Rafael_Nadal-Pablo_Carreno_Busta",
+        "point": 6,
+        "start": 6,
+        "end": 10,
+        "hitter": "Pablo Carreno Busta"
+      },
+      {
+        "match": "20200125-M-Australian_Open-R32-Taylor_Fritz-Dominic_Thiem",
+        "point": 255,
+        "start": 9,
+        "end": 13,
+        "hitter": "Taylor Fritz"
+      },
+      {
+        "match": "20200124-M-Australian_Open-R32-John_Millman-Roger_Federer",
+        "point": 357,
+        "start": 11,
+        "end": 15,
+        "hitter": "Roger Federer"
+      }
+    ]
+  },
+  "three-cross": {
+    "directions": {
+      "Crosscourt": 19,
+      "Down the line": 6,
+      "Middle": 8,
+      "Missed": 2
+    },
+    "total": 35,
+    "matches": 17,
+    "lineMatches": 6,
+    "examples": [
+      {
+        "match": "20200128-M-Australian_Open-QF-Roger_Federer-Tennys_Sandgren",
+        "point": 261,
+        "start": 7,
+        "end": 13,
+        "hitter": "Roger Federer"
+      },
+      {
+        "match": "20200202-M-Australian_Open-F-Novak_Djokovic-Dominic_Thiem",
+        "point": 289,
+        "start": 8,
+        "end": 14,
+        "hitter": "Dominic Thiem"
+      },
+      {
+        "match": "20190605-M-Roland_Garros-QF-Stan_Wawrinka-Roger_Federer",
+        "point": 213,
+        "start": 3,
+        "end": 9,
+        "hitter": "Stan Wawrinka"
+      },
+      {
+        "match": "20190603-M-Roland_Garros-R16-Karen_Khachanov-Juan_Martin_Del_Potro",
+        "point": 119,
+        "start": 5,
+        "end": 11,
+        "hitter": "Karen Khachanov"
+      },
+      {
+        "match": "20200928-M-Roland_Garros-R128-Jannik_Sinner-David_Goffin",
+        "point": 38,
+        "start": 7,
+        "end": 13,
+        "hitter": "Jannik Sinner"
+      },
+      {
+        "match": "20210603-M-Roland_Garros-R64-Mikael_Ymer-Gael_Monfils",
+        "point": 30,
+        "start": 3,
+        "end": 9,
+        "hitter": "Gael Monfils"
+      }
+    ]
+  }
+}
