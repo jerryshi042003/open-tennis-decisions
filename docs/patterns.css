@@ -14,3 +14,35 @@ label{margin:14px 0}form{max-width:540px}.primary{margin:8px 0 0;padding:12px 18
 details{margin:16px 0}summary{cursor:pointer}.film{margin:12px 0}.film p{margin:3px 0}
 .inline-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 small{font-size:15px} [hidden]{display:none!important}
+
+/* Open's system typography, court colors and native practice-list dimensions. */
+:root{color-scheme:light dark;--surface:light-dark(#fff,#151619);--ink:light-dark(#15171b,#f2f3f6);--line:light-dark(#d8dadd,#3c3f43);--seg:light-dark(#eeeef0,#303236);--blue:light-dark(#204da2,#8bb7ff)}
+body{background:var(--surface);color:var(--ink);font:17px/1.43 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:100%;max-width:650px;margin:0 auto;padding:0 20px 56px}
+header{padding:15px 0;border-bottom:1px solid var(--line)}
+header a,.back{color:var(--blue);text-decoration:none}
+h1{font-size:clamp(28px,6vw,36px);font-weight:700;line-height:1.13;letter-spacing:-.032em;margin:22px 0 14px}
+h2{font-size:20px;line-height:1.3;margin:26px 0 8px}
+.search-label{margin:0 0 20px;display:block}
+input,textarea,select{background:var(--surface);color:var(--ink)}
+input[type=search]{background:var(--seg);border:0;border-radius:11px;padding:10px 13px;margin:0}
+.pattern-list a.scene-row{display:flex;align-items:center;gap:13px;color:var(--ink);padding:8px 0;min-height:60px}
+.scene-row span{flex:1;font-size:17px}.scene-row i{font:24px/1 sans-serif;color:var(--line)}
+.scene-row canvas,.scene-row .row-still{object-fit:cover;width:77px;height:46px;border-radius:9px;background:#132e49;flex:none}
+.pattern-title{font-size:clamp(23px,5.7vw,30px);margin:13px 0}
+.back{font-size:16px;margin-top:16px}
+#viewer{margin:0}
+.film-poster,.match-player,.drill-canvas{display:block;background:#132e49;padding:0;border:0;border-radius:16px;width:100%;overflow:hidden;position:relative}
+.film-poster,.match-player{aspect-ratio:16/9;height:auto}
+.film-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.play-symbol{display:grid;place-items:center;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:#111b}
+.play-symbol::after{content:"";width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent white;margin-left:3px}
+.drill-canvas{aspect-ratio:1.85;cursor:pointer}.drill-canvas.high{aspect-ratio:1.02;max-height:58svh}
+.call,.film-caption{font-size:18px;font-weight:650;margin:7px 0 9px}
+.angle-switch,.media-switch{display:flex;padding:2px;border-radius:9px;background:var(--seg);gap:2px;margin:8px 0}
+.angle-switch button,.media-switch button{flex:1;border:0;background:transparent;color:var(--ink);font:600 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:6px 4px;border-radius:7px}
+.angle-switch button[aria-pressed=true],.media-switch button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 3px #0002}
+.angle-switch{max-width:200px}
+.sequence{margin:16px 0;font-size:17px}
+.primary{background:var(--blue);color:var(--surface);border-radius:10px;border:0;font-weight:600}
+.alternate-film{background:none;border:0;color:var(--blue);padding:4px 0;text-decoration:underline}

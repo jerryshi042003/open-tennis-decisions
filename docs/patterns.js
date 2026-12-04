@@ -1,7 +1,8 @@
+import {mediaViewer,thumbnail,posterPath} from './pattern-media.js';
 const view = document.querySelector('#view');
 const warn = document.querySelector('#alert');
 const prefix = 'open-tennis-pattern-book:v1:';
-let catalog, counts;
+let catalog, counts, scenes, release = () => {};
 const fmt = new Intl.NumberFormat();
 const norm = value => value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,16 +24,19 @@ function all(){return [...catalog.patterns,...stored('custom')];}
 function rows(p){return stored('log').filter(r=>!p || r.pattern===p.id).sort((a,b)=>b.date.localeCompare(a.date)||b.saved.localeCompare(a.saved));}
 function list(ps){return '<ul class="pattern-list">'+ps.map(p=>'<li><a href="'+href(p)+'">'+e(p.name)+'</a></li>').join('')+'</ul>';}
 function back(label='All patterns',target='#'){return '<a class="back" href="'+target+'">← '+label+'</a>';}
-function library() {
+function library(){
   const ps=all();
-  view.innerHTML='<h1>Shot patterns</h1><p class="scope">'+catalog.patterns.length+' practice and match patterns. Start with a situation or a shot sequence.</p><div class="controls"><label>Find a pattern<input type="search" id="search" placeholder="2/1, serve and volley, deep middle…"></label><label>Situation<select id="group"><option value="">All situations</option>'+[...new Set(ps.map(p=>p.group))].map(g=>'<option>'+e(g)+'</option>').join('')+'</select></label></div><div id="results"></div>';
-  const search=document.querySelector('#search'), group=document.querySelector('#group');
+  view.innerHTML='<h1>Shot patterns</h1><label class="search-label"><input type="search" id="search" aria-label="Find a pattern" placeholder="Search patterns"></label><div id="results"></div>';
+  const search=view.querySelector('#search');
   function filter(){
     const terms=norm(search.value).split(' ').filter(Boolean);
-    const result=ps.filter(p=>(!group.value||group.value===p.group)&&terms.every(t=>norm([p.name,p.group,p.cue,p.sequence].join(' ')).includes(t)));
-    document.querySelector('#results').innerHTML=result.length?[...new Set(result.map(p=>p.group))].map(g=>'<section><h2>'+e(g)+'</h2>'+list(result.filter(p=>p.group===g))+'</section>').join(''):'<p>No matching pattern.</p><a href="#new">Add your own pattern</a>';
+    const result=ps.filter(p=>terms.every(t=>norm([p.name,p.group,p.cue,p.sequence].join(' ')).includes(t)));
+    const groups=[...new Set(result.map(p=>p.group))];
+    const rows=items=>items.map(p=>'<li><a class="scene-row" href="'+href(p)+'">'+(p.film?.length?'<img class="row-still" alt="" loading="lazy" src="'+e(posterPath(p.film[0]))+'">':scenes[p.id]?'<canvas aria-hidden="true" data-preview="'+e(p.id)+'"></canvas>':'')+'<span>'+e(p.name)+'</span><i aria-hidden="true">›</i></a></li>').join('');
+    view.querySelector('#results').innerHTML=result.length?groups.map(g=>'<section><h2>'+e(g)+'</h2><ul class="pattern-list">'+rows(result.filter(p=>p.group===g))+'</ul></section>').join(''):'<p>No matching pattern.</p><a href="#new">Add your own pattern</a>';
+    view.querySelectorAll('[data-preview]').forEach(c=>thumbnail(c,scenes[c.dataset.preview]));
   }
-  search.oninput=filter;group.onchange=filter;filter();
+  search.oninput=filter;filter();
 }
 function tracked(p) {
   const r=counts[p.id];
@@ -41,12 +45,7 @@ function tracked(p) {
   const line=r.directions['Down the line']||0;
   const options=Object.entries(r.directions).sort((a,b)=>b[1]-a[1]).map(([name,k])=>'<li>'+e(name)+' · '+k+' ('+(100*k/r.total).toFixed(1)+'%)</li>').join('');
   const ex=r.examples[0];
-  const chart='https://www.tennisabstract.com/charting/'+encodeURIComponent(ex.match)+'.html';
-  return '<section><h2>What the pros did</h2><p>After '+n+' crosscourt '+(n===1?'exchange':'exchanges')+', the hitter went down the line <strong>'+line+' of '+fmt.format(r.total)+' times ('+(100*line/r.total).toFixed(1)+'%)</strong>. That finish appeared in '+r.lineMatches+' matches.</p><details><summary>Other choices and how we counted</summary><ul>'+options+'</ul><p>Both players had to trade '+n+' crosscourt '+(n===1?'groundstroke each':'groundstrokes each')+' in a row and the first hitter had to play another tracked groundstroke. Misses count. Windows can overlap. This measures the sequence in '+r.matches+' eligible matches, regardless of what the player planned.</p><a href="'+chart+'">'+e(ex.hitter)+' · chart point '+ex.point+', shots '+ex.start+'–'+ex.end+'</a></details></section>';
-}
-function film(p){
-  if(!p.film?.length) return '';
-  return '<section><h2>Watch the sequence</h2>'+p.film.map(f=>'<div class="film"><a href="'+e(f.url)+'">'+e(f.label)+'</a><p>'+e(f.note)+'</p></div>').join('')+'</section>';
+  return '<section><h2>What the pros did</h2><p>After '+n+' crosscourt '+(n===1?'exchange':'exchanges')+', the hitter went down the line <strong>'+line+' of '+fmt.format(r.total)+' times ('+(100*line/r.total).toFixed(1)+'%)</strong>. That finish appeared in '+r.lineMatches+' matches.</p><details><summary>Other choices and how we counted</summary><ul>'+options+'</ul><p>Both players had to trade '+n+' crosscourt '+(n===1?'groundstroke each':'groundstrokes each')+' in a row and the first hitter had to play another tracked groundstroke. Misses count. Windows can overlap. This measures the sequence in '+r.matches+' eligible matches.</p><p>'+e(ex.hitter)+' · chart point '+ex.point+', shots '+ex.start+'–'+ex.end+'</p></details></section>';
 }
 function history(p){
   const logs=rows(p); if(!logs.length)return '<p>No entries yet.</p>';
@@ -58,8 +57,9 @@ function detail(p){
   const rated=logs.find(r=>r.confidence!==null);
   const scored=matches.filter(r=>r.won!==null);
   const won=scored.reduce((s,r)=>s+r.won,0);
-  const source=catalog.sources[p.source];
-  view.innerHTML=back()+'<h1>'+e(p.name)+'</h1><p>'+e(p.cue)+'</p><p class="plan">'+e(p.sequence)+'</p><p>'+e(p.check)+'</p><button type="button" id="log" class="primary">Log this pattern</button>'+tracked(p)+film(p)+'<h2>Your history</h2>'+(logs.length?'<p>'+total(matches)+' match uses · '+total(practice)+' practice reps'+(rated?' · last confidence '+rated.confidence+'/10':'')+(scored.length?' · '+won+'/'+total(scored)+' known match points won':'')+'</p>':'')+history(p)+(source?'<p><a href="'+e(source[1])+'">'+(p.adapted?'Related coaching principle':'Source')+' · '+e(source[0])+'</a></p>':(p.editorial?'<p>Practice variation written for this library.</p>':''));
+  view.innerHTML=back('Shot patterns')+'<h1 class="pattern-title">'+e(p.name)+'</h1><section id="viewer" aria-label="Pattern demonstration"></section><p class="sequence">'+e(p.sequence)+'</p><button type="button" id="log" class="primary">Log this pattern</button>'+
+    (logs.length?'<h2>Your history</h2><p>'+total(matches)+' match uses · '+total(practice)+' practice reps'+(rated?' · last confidence '+rated.confidence+'/10':'')+(scored.length?' · '+won+'/'+total(scored)+' known match points won':'')+'</p>'+history(p):'')+tracked(p);
+  release=mediaViewer(view.querySelector('#viewer'),p,scenes[p.id]);
   document.querySelector('#log').onclick=()=>logForm(p);
   for(const b of view.querySelectorAll('[data-edit]')) b.onclick=()=>logForm(p,logs.find(r=>r.id===b.dataset.edit));
 }
@@ -97,6 +97,7 @@ function newPattern(){
   };
 }
 function logForm(p,r){
+  release();release=()=>{};
   const option=(v,selected)=>'<option'+(String(selected)===String(v)?' selected':'')+'>'+e(v)+'</option>';
   view.innerHTML=back('Pattern',href(p))+'<h1>'+e(r?'Edit entry':'Log this pattern')+'</h1><p>'+e(p.name)+'</p><form><label>Session type<select name="context">'+['Match','Practice'].map(v=>option(v,r?.context)).join('')+'</select></label><label>Date<input name="date" type="date" required value="'+e(r?.date??day())+'"></label><label>Match or practice name<input list="session-names" name="session" required maxlength="120" value="'+e(r?.session)+'" placeholder="Opponent or session"></label><datalist id="session-names">'+[...new Set(rows().map(log=>log.session))].map(name=>'<option value="'+e(name)+'"></option>').join('')+'</datalist><label>Times used<input name="attempts" type="number" min="1" max="9999" required value="'+(r?.attempts??1)+'"></label><label id="won-label">Points won, if counted<input name="won" type="number" min="0" value="'+e(r?.won)+'"></label><label>Confidence in this pattern<select name="confidence"><option value="">Unrated</option>'+Array.from({length:10},(_,i)=>option(i+1,r?.confidence)).join('')+'</select></label><label>When did you use it?<textarea name="note" maxlength="1200" placeholder="Score, incoming ball, opponent position or reply">'+e(r?.note)+'</textarea></label><button class="primary">Save entry</button></form>';
   const f=view.querySelector('form');
@@ -111,6 +112,7 @@ function logForm(p,r){
   window.scrollTo(0,0);
 }
 function render(){
+  release();release=()=>{};
   warn.textContent='';
   const id=location.hash.slice(1);
   if(id==='my-book')book();else if(id==='new')newPattern();
@@ -118,7 +120,7 @@ function render(){
   window.scrollTo(0,0);
 }
 try{
-  [catalog,counts]=await Promise.all(['patterns','pattern-counts'].map(async f=>{
+  [catalog,counts,{scenes}]=await Promise.all(['patterns','pattern-counts','pattern-scenes'].map(async f=>{
     const response=await fetch('./data/'+f+'.json');if(!response.ok)throw Error('Could not load '+f);return response.json();
   }));
   window.addEventListener('hashchange',render);

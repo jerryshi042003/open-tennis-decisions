@@ -1,0 +1,3838 @@
+{
+  "version": 1,
+  "scenes": {
+    "one-cross": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 1"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Change down the line"
+        }
+      ]
+    },
+    "two-cross": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 1"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 2"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Change down the line"
+        }
+      ]
+    },
+    "three-cross": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 1"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 2"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt 3"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Change down the line"
+        }
+      ]
+    },
+    "middle-groove": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Through the middle"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Return to center"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.5,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Repeat"
+        }
+      ]
+    },
+    "figure-eight": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Down the line"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Down the line"
+        }
+      ]
+    },
+    "slice-eight": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.68
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "slice",
+          "cue": "Crosscourt slice"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.32
+          ],
+          "to": [
+            0.19,
+            0.63
+          ],
+          "kind": "slice",
+          "cue": "Slice the line"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            0.68
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "slice",
+          "cue": "Crosscourt slice"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.32
+          ],
+          "to": [
+            0.81,
+            0.63
+          ],
+          "kind": "slice",
+          "cue": "Slice the line"
+        }
+      ]
+    },
+    "fh-diagonal": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Forehand crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Forehand reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Repeat the diagonal"
+        }
+      ]
+    },
+    "bh-diagonal": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Backhand crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Backhand reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Repeat the diagonal"
+        }
+      ]
+    },
+    "corner-middle": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Feed the middle"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.5,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Find one corner"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Back to middle"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.5,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Find the other corner"
+        }
+      ]
+    },
+    "inside-alternate": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Feed the backhand corner"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Inside-out forehand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Repeat the feed"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Inside-in forehand"
+        }
+      ]
+    },
+    "spanish-drive": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Backhand crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short feed"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Forehand down the line",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "lob",
+          "cue": "Lift the next ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "swingVolley",
+          "cue": "Swinging volley crosscourt",
+          "moves": {
+            "near": [
+              0.68,
+              0.555
+            ]
+          },
+          "rush": [
+            0.68,
+            0.555
+          ]
+        }
+      ]
+    },
+    "spanish-angle": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Deep forehand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Feed the backhand"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Deep backhand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short feed"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Short forehand angle"
+        }
+      ]
+    },
+    "angle-line-feed": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Short angle"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.339
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Feed wide again"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Drive down the line"
+        }
+      ]
+    },
+    "middle-open": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.5,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Deep middle"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Rally reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Deep middle again"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Open the angle"
+        }
+      ]
+    },
+    "reset-middle": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Drawn wide"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "loop",
+          "cue": "Lift deep middle",
+          "moves": {
+            "near": [
+              0.5,
+              1.025
+            ]
+          },
+          "rush": [
+            0.5,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.32,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Re-enter the rally"
+        }
+      ]
+    },
+    "cross-switch": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Hold the diagonal"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Shorter reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Change down the line"
+        }
+      ]
+    },
+    "angle-line": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Short angle"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.339
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Drive the line"
+        }
+      ]
+    },
+    "behind": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Move them wide"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.32,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Start to recover",
+          "moves": {
+            "far": [
+              0.5,
+              -0.025
+            ]
+          },
+          "rush": [
+            0.5,
+            -0.025
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.32,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Hit behind them"
+        }
+      ]
+    },
+    "corner-corner": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Attack the open side"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Attack the other corner"
+        }
+      ]
+    },
+    "fh-pin": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Inside-out forehand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Backhand reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Pin the backhand"
+        }
+      ]
+    },
+    "fh-release": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Inside-out forehand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Backhand reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Inside-in forehand"
+        }
+      ]
+    },
+    "loop-drive": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "loop",
+          "cue": "Loop deep"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.32,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.32,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Step in and drive"
+        }
+      ]
+    },
+    "high-backhand": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "loop",
+          "cue": "Loop to backhand"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Shorter reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Move in"
+        }
+      ]
+    },
+    "low-high": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "slice",
+          "cue": "Low slice"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "loop",
+          "cue": "Higher bouncing ball"
+        }
+      ]
+    },
+    "serve-wide-open": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve wide"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Hit into space"
+        }
+      ]
+    },
+    "serve-behind": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve wide"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Return",
+          "moves": {
+            "far": [
+              0.5,
+              -0.025
+            ]
+          },
+          "rush": [
+            0.5,
+            -0.025
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Hit behind recovery"
+        }
+      ]
+    },
+    "serve-t": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve down the T"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.5,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Run around the return"
+        }
+      ]
+    },
+    "serve-body": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.32,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve at the body"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Attack the short ball"
+        }
+      ]
+    },
+    "serve-fh": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.32,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve and recover"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "First forehand"
+        }
+      ]
+    },
+    "serve-volley": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve and follow",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley",
+          "moves": {
+            "near": [
+              0.68,
+              0.555
+            ]
+          },
+          "rush": [
+            0.68,
+            0.555
+          ]
+        }
+      ]
+    },
+    "serve-delay": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve and recover"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Let the return bounce"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "return-center": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Return deep middle",
+          "moves": {
+            "near": [
+              0.5,
+              1.025
+            ]
+          },
+          "rush": [
+            0.5,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Server’s next ball"
+        }
+      ]
+    },
+    "return-wide-cross": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Return crosscourt",
+          "moves": {
+            "near": [
+              0.5,
+              1.025
+            ]
+          },
+          "rush": [
+            0.5,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Server’s next ball"
+        }
+      ]
+    },
+    "return-run": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve to backhand"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Run around for forehand",
+          "moves": {
+            "near": [
+              0.5,
+              1.025
+            ]
+          },
+          "rush": [
+            0.5,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.5,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Cover the reply"
+        }
+      ]
+    },
+    "chip-charge": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "slice",
+          "cue": "Chip and follow",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "drive-charge": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Drive and follow",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "return-dip": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve and close",
+          "moves": {
+            "far": [
+              0.32,
+              0.37
+            ]
+          },
+          "rush": [
+            0.32,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.32,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Dip at the feet"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            0.358
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "halfVolley",
+          "cue": "Lift the pickup"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Pass"
+        }
+      ]
+    },
+    "deep-middle": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach deep middle",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "approach-bh": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach the backhand",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "approach-fh": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach the forehand",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "approach-line": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.68,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach down the line",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "slice-approach": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.68,
+            0.075
+          ],
+          "kind": "slice",
+          "cue": "Slice and follow",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "air-approach": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "lob",
+          "cue": "Floating reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "swingVolley",
+          "cue": "Swing before the bounce",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "Close for the volley"
+        }
+      ]
+    },
+    "first-behind": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Recover toward center",
+          "moves": {
+            "far": [
+              0.5,
+              -0.025
+            ]
+          },
+          "rush": [
+            0.5,
+            -0.025
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "Volley behind them"
+        }
+      ]
+    },
+    "volley-open": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach down the line",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "volley",
+          "cue": "Angle into space"
+        }
+      ]
+    },
+    "overhead": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.78
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "lob",
+          "cue": "Defensive lob"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "overhead",
+          "cue": "Finish overhead"
+        }
+      ]
+    },
+    "rise": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.68,
+            0.075
+          ],
+          "kind": "onRise",
+          "cue": "Drive on the rise",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Passing attempt"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.63
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "First volley"
+        }
+      ]
+    },
+    "half-volley": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Dip at the feet"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.642
+          ],
+          "to": [
+            0.68,
+            0.075
+          ],
+          "kind": "halfVolley",
+          "cue": "Pick up after bounce"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Next passing ball"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.555
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "volley",
+          "cue": "Cover the next volley"
+        }
+      ]
+    },
+    "deep-drop": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Push them back"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Drop short"
+        }
+      ]
+    },
+    "drop-lob": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Draw them forward"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.389
+          ],
+          "to": [
+            0.68,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Short pickup"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.661
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "lob",
+          "cue": "Lob over them"
+        }
+      ]
+    },
+    "drop-pass": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Draw them forward"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.389
+          ],
+          "to": [
+            0.68,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Short pickup"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            0.661
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Pass the open side"
+        }
+      ]
+    },
+    "drop-cross": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.58
+          ],
+          "kind": "drop",
+          "cue": "Drop shot"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            0.611
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "slice",
+          "cue": "Pick up crosscourt"
+        }
+      ],
+      "start": {
+        "near": [
+          0.5,
+          1.025
+        ]
+      }
+    },
+    "drop-line": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.58
+          ],
+          "kind": "drop",
+          "cue": "Drop shot"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            0.611
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "slice",
+          "cue": "Pick up down the line"
+        }
+      ],
+      "start": {
+        "near": [
+          0.5,
+          1.025
+        ]
+      }
+    },
+    "redrop": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.58
+          ],
+          "kind": "drop",
+          "cue": "Drop shot"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            0.611
+          ],
+          "to": [
+            0.81,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Drop it back"
+        }
+      ],
+      "start": {
+        "near": [
+          0.5,
+          1.025
+        ]
+      }
+    },
+    "dip-pass": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "far": [
+              0.68,
+              0.37
+            ]
+          },
+          "rush": [
+            0.68,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.68,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Dip at the feet"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.68,
+            0.37
+          ],
+          "to": [
+            0.32,
+            0.78
+          ],
+          "kind": "volley",
+          "cue": "Floating volley"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.32,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Pass"
+        }
+      ]
+    },
+    "pass-line": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "far": [
+              0.32,
+              0.37
+            ]
+          },
+          "rush": [
+            0.32,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Pass down the line"
+        }
+      ]
+    },
+    "pass-cross": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "far": [
+              0.32,
+              0.37
+            ]
+          },
+          "rush": [
+            0.32,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Pass crosscourt"
+        }
+      ]
+    },
+    "lob-follow": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "far": [
+              0.32,
+              0.37
+            ]
+          },
+          "rush": [
+            0.32,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "lob",
+          "cue": "Lob and follow",
+          "moves": {
+            "near": [
+              0.32,
+              0.63
+            ]
+          },
+          "rush": [
+            0.32,
+            0.63
+          ]
+        }
+      ]
+    },
+    "defensive-lob": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Approach",
+          "moves": {
+            "far": [
+              0.32,
+              0.37
+            ]
+          },
+          "rush": [
+            0.32,
+            0.37
+          ]
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.075
+          ],
+          "kind": "lob",
+          "cue": "Lift a defensive lob",
+          "moves": {
+            "near": [
+              0.5,
+              1.025
+            ]
+          },
+          "rush": [
+            0.5,
+            1.025
+          ]
+        }
+      ]
+    },
+    "poach": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve wide"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.68,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Crosscourt return",
+          "moves": {
+            "nearPartner": [
+              0.68,
+              0.555
+            ],
+            "near": [
+              0.32,
+              1.025
+            ]
+          }
+        },
+        {
+          "actor": "nearPartner",
+          "from": [
+            0.68,
+            0.555
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "volley",
+          "cue": "Partner poaches"
+        }
+      ],
+      "start": {
+        "near": [
+          0.68,
+          1.025
+        ],
+        "nearPartner": [
+          0.32,
+          0.555
+        ],
+        "far": [
+          0.19,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "fake": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve",
+          "moves": {
+            "nearPartner": [
+              0.5,
+              0.555
+            ]
+          }
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Return up the line",
+          "moves": {
+            "nearPartner": [
+              0.32,
+              0.555
+            ]
+          }
+        },
+        {
+          "actor": "nearPartner",
+          "from": [
+            0.32,
+            0.555
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "volley",
+          "cue": "Cover the line"
+        }
+      ],
+      "start": {
+        "near": [
+          0.68,
+          1.025
+        ],
+        "nearPartner": [
+          0.32,
+          0.555
+        ],
+        "far": [
+          0.19,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "i-formation": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.5,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve down the T",
+          "moves": {
+            "nearPartner": [
+              0.32,
+              0.555
+            ],
+            "near": [
+              0.81,
+              1.025
+            ]
+          },
+          "rush": [
+            0.81,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.32,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Return"
+        },
+        {
+          "actor": "nearPartner",
+          "from": [
+            0.32,
+            0.555
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "volley",
+          "cue": "Intercept"
+        }
+      ],
+      "start": {
+        "near": [
+          0.68,
+          1.025
+        ],
+        "nearPartner": [
+          0.5,
+          0.63
+        ],
+        "far": [
+          0.19,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "australian": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.68,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.32
+          ],
+          "kind": "serve",
+          "cue": "Serve from same side",
+          "moves": {
+            "near": [
+              0.19,
+              1.025
+            ]
+          },
+          "rush": [
+            0.19,
+            1.025
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Return up the line"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Cover the line"
+        }
+      ],
+      "start": {
+        "near": [
+          0.68,
+          1.025
+        ],
+        "nearPartner": [
+          0.68,
+          0.555
+        ],
+        "far": [
+          0.19,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "lob-return": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "lob",
+          "cue": "Lob the net player",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ],
+            "nearPartner": [
+              0.32,
+              0.555
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        }
+      ],
+      "start": {
+        "near": [
+          0.81,
+          1.025
+        ],
+        "nearPartner": [
+          0.32,
+          0.63
+        ],
+        "far": [
+          0.32,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "return-poach": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.32,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.68
+          ],
+          "kind": "serve",
+          "cue": "Serve"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Low return"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Server’s reply",
+          "moves": {
+            "nearPartner": [
+              0.68,
+              0.555
+            ]
+          }
+        },
+        {
+          "actor": "nearPartner",
+          "from": [
+            0.68,
+            0.555
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "volley",
+          "cue": "Partner crosses"
+        }
+      ],
+      "start": {
+        "near": [
+          0.81,
+          1.025
+        ],
+        "nearPartner": [
+          0.32,
+          0.555
+        ],
+        "far": [
+          0.32,
+          -0.025
+        ],
+        "farPartner": [
+          0.68,
+          0.445
+        ]
+      }
+    },
+    "x-drill": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.5,
+            -0.025
+          ],
+          "to": [
+            0.19,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Deep feed"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "loop",
+          "cue": "Lift crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.78
+          ],
+          "kind": "drive",
+          "cue": "Short feed"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.811
+          ],
+          "to": [
+            0.19,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Short angle"
+        }
+      ]
+    },
+    "directionals": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            1.025
+          ],
+          "to": [
+            0.81,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Outside ball crosscourt"
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            -0.025
+          ],
+          "to": [
+            0.81,
+            0.925
+          ],
+          "kind": "drive",
+          "cue": "Same-side reply"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            1.025
+          ],
+          "to": [
+            0.19,
+            0.075
+          ],
+          "kind": "drive",
+          "cue": "Change direction"
+        }
+      ]
+    },
+    "drop-own-cross": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.19,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Drop crosscourt",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.19,
+            0.389
+          ],
+          "to": [
+            0.68,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Short pickup"
+        }
+      ],
+      "start": {
+        "far": [
+          0.5,
+          -0.025
+        ]
+      }
+    },
+    "drop-own-line": {
+      "steps": [
+        {
+          "actor": "near",
+          "from": [
+            0.81,
+            0.78
+          ],
+          "to": [
+            0.81,
+            0.42
+          ],
+          "kind": "drop",
+          "cue": "Drop down the line",
+          "moves": {
+            "near": [
+              0.68,
+              0.63
+            ]
+          },
+          "rush": [
+            0.68,
+            0.63
+          ]
+        },
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.389
+          ],
+          "to": [
+            0.68,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Short pickup"
+        }
+      ],
+      "start": {
+        "far": [
+          0.5,
+          -0.025
+        ]
+      }
+    },
+    "counter-angle": {
+      "steps": [
+        {
+          "actor": "far",
+          "from": [
+            0.81,
+            0.22
+          ],
+          "to": [
+            0.19,
+            0.63
+          ],
+          "kind": "drive",
+          "cue": "Short angle"
+        },
+        {
+          "actor": "near",
+          "from": [
+            0.19,
+            0.661
+          ],
+          "to": [
+            0.81,
+            0.37
+          ],
+          "kind": "drive",
+          "cue": "Counter crosscourt"
+        }
+      ],
+      "start": {
+        "near": [
+          0.5,
+          1.025
+        ]
+      }
+    }
+  }
+}

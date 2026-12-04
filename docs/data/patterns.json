@@ -75,7 +75,8 @@
         {
           "url": "https://www.youtube.com/watch?v=wQBlMkVI8F8&t=6572s",
           "label": "Nadal–Thiem · 1:49:32",
-          "note": "Nadal is in pink at the near end. Follow his three forehands and the two intervening replies. His third changes up the line. AO 2020, chart point 148, shots 6–10."
+          "note": "Nadal is in pink at the near end. Follow his three forehands and the two intervening replies. His third changes up the line. AO 2020, chart point 148, shots 6–10.",
+          "endSeconds": 6582
         }
       ]
     },
@@ -92,7 +93,8 @@
         {
           "url": "https://www.youtube.com/watch?v=wQBlMkVI8F8&t=3603s",
           "label": "Nadal–Thiem · 1:00:03",
-          "note": "Nadal is at the far end. Follow his crosscourt ball, Thiem’s diagonal reply and Nadal’s change up the line. AO 2020, chart point 80, shots 4–6."
+          "note": "Nadal is at the far end. Follow his crosscourt ball, Thiem’s diagonal reply and Nadal’s change up the line. AO 2020, chart point 80, shots 4–6.",
+          "endSeconds": 3610
         }
       ]
     },
@@ -109,7 +111,8 @@
         {
           "url": "https://www.youtube.com/watch?v=AGW3o-7Hx50&t=14273s",
           "label": "Thiem–Djokovic · 3:57:53",
-          "note": "Thiem, near end in purple, trades backhands in an extended diagonal rally. Watch three consecutive Thiem crosscourt backhands and his next backhand up the line. AO 2020 final, fifth set 3–4, first point, shots 8–14. The exchange was already under way."
+          "note": "Thiem, near end in purple, trades backhands in an extended diagonal rally. Watch three consecutive Thiem crosscourt backhands and his next backhand up the line. AO 2020 final, fifth set 3–4, first point, shots 8–14. The exchange was already under way.",
+          "endSeconds": 14289
         }
       ]
     },
@@ -338,7 +341,8 @@
         {
           "url": "https://www.youtube.com/watch?v=zTg33E-0SAc&t=2199s",
           "label": "Sinner–Cobolli practice · 36:39",
-          "note": "Two overlapping source cuts show Sinner serving wide, Cobolli returning from outside the court, then Sinner stepping in to hit a forehand to the other side. Serve spin is unconfirmed."
+          "note": "Two overlapping source cuts show Sinner serving wide, Cobolli returning from outside the court, then Sinner stepping in to hit a forehand to the other side. Serve spin is unconfirmed.",
+          "endSeconds": 2207
         }
       ]
     },
@@ -395,7 +399,8 @@
         {
           "url": "https://www.youtube.com/watch?v=5qu8Af7fZ0E&t=5333s",
           "label": "Tsitsipas–Medvedev · 1:28:53",
-          "note": "Tsitsipas in yellow follows his serve straight in and reaches left for his first volley. AO 2021, chart point 160, shot 3."
+          "note": "Tsitsipas in yellow follows his serve straight in and reaches left for his first volley. AO 2021, chart point 160, shot 3.",
+          "endSeconds": 5340
         }
       ]
     },
@@ -483,12 +488,14 @@
         {
           "url": "https://www.youtube.com/watch?v=O2mLrGQ6tto&t=3088s",
           "label": "Ons Jabeur · 51:28",
-          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead."
+          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead.",
+          "endSeconds": 3099
         },
         {
           "url": "https://www.youtube.com/watch?v=8k5BV5yZYK0&t=537s",
           "label": "Elina Svitolina · 8:57",
-          "note": "Svitolina follows her backhand deep middle after a short reply. Gauff answers with a backhand and wins the point when Svitolina misses a volley wide."
+          "note": "Svitolina follows her backhand deep middle after a short reply. Gauff answers with a backhand and wins the point when Svitolina misses a volley wide.",
+          "endSeconds": 548
         }
       ]
     },
@@ -505,7 +512,8 @@
         {
           "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=2472s",
           "label": "Roger Federer · 41:12",
-          "note": "Federer takes the short return toward Djokovic’s backhand side and follows it in. The approach averaged 79 km/h through the bounce."
+          "note": "Federer takes the short return toward Djokovic’s backhand side and follows it in. The approach averaged 79 km/h through the bounce.",
+          "endSeconds": 2480
         }
       ]
     },
@@ -522,7 +530,8 @@
         {
           "url": "https://www.youtube.com/watch?v=MG-RjlqyaJI&t=1925s",
           "label": "Novak Djokovic · 32:05",
-          "note": "Djokovic follows a short ball toward Medvedev’s forehand side. The approach averaged 102 km/h through the bounce."
+          "note": "Djokovic follows a short ball toward Medvedev’s forehand side. The approach averaged 102 km/h through the bounce.",
+          "endSeconds": 1933
         }
       ]
     },
@@ -549,7 +558,8 @@
         {
           "url": "https://www.youtube.com/watch?v=MG-RjlqyaJI&t=2936s",
           "label": "Djokovic–Medvedev · 48:56",
-          "note": "Djokovic moves forward to a low ball, slices it with his forehand and follows it inside the service line. AO 2021 final, chart point 55, shot 4. This is the forehand version."
+          "note": "Djokovic moves forward to a low ball, slices it with his forehand and follows it inside the service line. AO 2021 final, chart point 55, shot 4. This is the forehand version.",
+          "endSeconds": 2943
         }
       ]
     },
@@ -566,7 +576,8 @@
         {
           "url": "https://www.youtube.com/watch?v=FY1DeATclio&t=2240s",
           "label": "Muguruza–Kenin · 37:20",
-          "note": "Muguruza, near end in pink, moves inside the baseline, swings at the high forehand before it bounces and continues toward net. AO 2020 final, chart point 43, shot 5 at 37:23."
+          "note": "Muguruza, near end in pink, moves inside the baseline, swings at the high forehand before it bounces and continues toward net. AO 2020 final, chart point 43, shot 5 at 37:23.",
+          "endSeconds": 2247
         }
       ]
     },
@@ -603,7 +614,8 @@
         {
           "url": "https://www.youtube.com/watch?v=O2mLrGQ6tto&t=3088s",
           "label": "Ons Jabeur · 51:28",
-          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead."
+          "note": "Jabeur steps in on a short return and drives a forehand 5 cm from the centerline, 2.28 m inside the baseline. Wozniacki lobs. Jabeur finishes with an overhead.",
+          "endSeconds": 3099
         }
       ]
     },
@@ -671,7 +683,8 @@
         {
           "url": "https://www.youtube.com/watch?v=FY1DeATclio&t=3969s",
           "label": "Garbine Muguruza · 1:06:09",
-          "note": "Kenin drops a backhand. Muguruza sprints forward and slices a forehand crosscourt. Kenin reaches it and the point continues."
+          "note": "Kenin drops a backhand. Muguruza sprints forward and slices a forehand crosscourt. Kenin reaches it and the point continues.",
+          "endSeconds": 3976
         }
       ]
     },
@@ -688,7 +701,8 @@
         {
           "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=577s",
           "label": "Novak Djokovic · 9:37",
-          "note": "Djokovic reaches Federer’s drop and slices the forehand back down the line. Federer wins with the next backhand."
+          "note": "Djokovic reaches Federer’s drop and slices the forehand back down the line. Federer wins with the next backhand.",
+          "endSeconds": 584
         }
       ]
     },
@@ -745,7 +759,8 @@
         {
           "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=5999s",
           "label": "Novak Djokovic · 1:39:59",
-          "note": "Djokovic lobs over Federer and follows the ball in. It lands 29 cm from center, 1.19 m inside the baseline. Federer tries a tweener and nets it."
+          "note": "Djokovic lobs over Federer and follows the ball in. It lands 29 cm from center, 1.19 m inside the baseline. Federer tries a tweener and nets it.",
+          "endSeconds": 6010
         }
       ]
     },
@@ -863,7 +878,8 @@
         {
           "url": "https://www.youtube.com/watch?v=i29zruv8mKc&t=577s",
           "label": "Federer–Djokovic · 9:37",
-          "note": "Federer drops his backhand down the line. Djokovic runs in and sends it back along the line. Federer wins with the next backhand."
+          "note": "Federer drops his backhand down the line. Djokovic runs in and sends it back along the line. Federer wins with the next backhand.",
+          "endSeconds": 584
         }
       ]
     },
